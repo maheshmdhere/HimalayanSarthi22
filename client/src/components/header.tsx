@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { MessageCircle, Menu } from "lucide-react";
+import { Phone, Menu } from "lucide-react";
 import logoPath from "@assets/logo.webp";
 
 export default function Header() {
@@ -16,9 +16,7 @@ export default function Header() {
     { name: "Contact", href: "/#contact" },
   ];
 
-  const handleWhatsApp = () => {
-    window.open("https://wa.me/918872044136", "_blank");
-  };
+
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -46,15 +44,15 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* WhatsApp CTA - Desktop */}
+          {/* Contact Number - Desktop */}
           <div className="hidden md:flex items-center space-x-4">
-            <Button 
-              onClick={handleWhatsApp}
-              className="bg-green-500 hover:bg-green-600 text-white"
+            <a 
+              href="tel:+918872044136"
+              className="flex items-center text-primary hover:text-primary/80 font-medium transition-colors"
             >
-              <MessageCircle className="mr-2 h-4 w-4" />
-              WhatsApp
-            </Button>
+              <Phone className="mr-2 h-4 w-4" />
+              +91 88720 44136
+            </a>
           </div>
 
           {/* Mobile menu */}
@@ -77,13 +75,14 @@ export default function Header() {
                       {item.name}
                     </a>
                   ))}
-                  <Button 
-                    onClick={handleWhatsApp}
-                    className="bg-green-500 hover:bg-green-600 text-white mx-3 mt-4"
+                  <a 
+                    href="tel:+918872044136"
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center text-primary hover:text-primary/80 font-medium mx-3 mt-4 p-3 border border-primary rounded-md transition-colors"
                   >
-                    <MessageCircle className="mr-2 h-4 w-4" />
-                    WhatsApp Inquiry
-                  </Button>
+                    <Phone className="mr-2 h-4 w-4" />
+                    +91 88720 44136
+                  </a>
                 </div>
               </SheetContent>
             </Sheet>
