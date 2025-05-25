@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { MapPin, Mail, MessageCircle, Clock } from "lucide-react";
 import type { InsertInquiry } from "@shared/schema";
 
 export default function ContactSection() {
@@ -95,7 +96,7 @@ export default function ContactSection() {
               <div className="space-y-4">
                 <div className="flex items-center">
                   <div className="bg-primary/10 rounded-full p-3 mr-4">
-                    <span className="text-primary text-xl">📍</span>
+                    <MapPin className="text-primary h-6 w-6" />
                   </div>
                   <div>
                     <p className="font-semibold text-gray-900">Location</p>
@@ -105,7 +106,7 @@ export default function ContactSection() {
 
                 <div className="flex items-center">
                   <div className="bg-green-100 rounded-full p-3 mr-4">
-                    <span className="text-green-600 text-xl">✉️</span>
+                    <Mail className="text-green-600 h-6 w-6" />
                   </div>
                   <div>
                     <p className="font-semibold text-gray-900">Email</p>
@@ -120,7 +121,7 @@ export default function ContactSection() {
 
                 <div className="flex items-center">
                   <div className="bg-green-100 rounded-full p-3 mr-4">
-                    <span className="text-green-600 text-xl">📱</span>
+                    <MessageCircle className="text-green-600 h-6 w-6" />
                   </div>
                   <div>
                     <p className="font-semibold text-gray-900">WhatsApp</p>
@@ -137,7 +138,7 @@ export default function ContactSection() {
 
                 <div className="flex items-center">
                   <div className="bg-blue-100 rounded-full p-3 mr-4">
-                    <span className="text-blue-600 text-xl">🕒</span>
+                    <Clock className="text-blue-600 h-6 w-6" />
                   </div>
                   <div>
                     <p className="font-semibold text-gray-900">Business Hours</p>
@@ -158,7 +159,7 @@ export default function ContactSection() {
                   onClick={handleWhatsAppQuickChat}
                   className="bg-green-500 hover:bg-green-600 text-white w-full sm:w-auto"
                 >
-                  <span className="mr-2">📱</span>
+                  <MessageCircle className="mr-2 h-4 w-4" />
                   Start WhatsApp Chat
                 </Button>
               </CardContent>

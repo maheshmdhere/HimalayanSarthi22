@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { MessageCircle, Star } from "lucide-react";
 import type { TourPackage } from "@shared/schema";
 
 export default function TourPackages() {
@@ -162,7 +163,7 @@ export default function TourPackages() {
                     {pkg.category.charAt(0).toUpperCase() + pkg.category.slice(1)}
                   </Badge>
                   <div className="flex items-center text-yellow-400">
-                    <span>⭐</span>
+                    <Star className="h-4 w-4 fill-current" />
                     <span className="text-gray-600 text-sm ml-1">{pkg.rating} ({pkg.reviewCount} reviews)</span>
                   </div>
                 </div>

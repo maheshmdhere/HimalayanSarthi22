@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Users, Luggage, Star, Calendar, UserCheck, Shield } from "lucide-react";
 import type { CabService } from "@shared/schema";
 
 export default function CabBooking() {
@@ -86,13 +87,13 @@ export default function CabBooking() {
                 
                 <div className="space-y-2 mb-4">
                   <p className="text-sm text-gray-600 flex items-center">
-                    <span className="mr-2">👥</span>{cab.passengers} Passengers
+                    <Users className="mr-2 h-4 w-4" />{cab.passengers} Passengers
                   </p>
                   <p className="text-sm text-gray-600 flex items-center">
-                    <span className="mr-2">🧳</span>{cab.luggage}
+                    <Luggage className="mr-2 h-4 w-4" />{cab.luggage}
                   </p>
                   <p className="text-sm text-gray-600 flex items-center">
-                    <span className="mr-2">✨</span>{cab.features[0]}
+                    <Star className="mr-2 h-4 w-4" />{cab.features[0]}
                   </p>
                 </div>
                 
@@ -122,17 +123,23 @@ export default function CabBooking() {
         <div className="mt-12 bg-gray-50 rounded-2xl p-8 animate-slide-up" style={{ animationDelay: '0.4s' }}>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div>
-              <div className="text-3xl mb-4">📅</div>
+              <div className="mb-4">
+                <Calendar className="h-12 w-12 text-primary mx-auto" />
+              </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Minimum Booking</h3>
               <p className="text-gray-600">6 Days / 5 Nights minimum booking required for all vehicles</p>
             </div>
             <div>
-              <div className="text-3xl mb-4">👨‍💼</div>
+              <div className="mb-4">
+                <UserCheck className="h-12 w-12 text-primary mx-auto" />
+              </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Professional Drivers</h3>
               <p className="text-gray-600">Experienced local drivers with mountain route expertise</p>
             </div>
             <div>
-              <div className="text-3xl mb-4">🛡️</div>
+              <div className="mb-4">
+                <Shield className="h-12 w-12 text-primary mx-auto" />
+              </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Fully Insured</h3>
               <p className="text-gray-600">Comprehensive insurance coverage for passenger safety</p>
             </div>
