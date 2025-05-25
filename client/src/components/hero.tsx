@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Mountain, MessageCircle, Car, Mail, Info } from "lucide-react";
 
 export default function Hero() {
   const handleViewPackages = () => {
@@ -47,7 +48,7 @@ export default function Hero() {
               onClick={handleViewPackages}
               className="w-full sm:w-auto bg-white text-primary hover:bg-gray-100 text-lg px-8 py-4 font-semibold"
             >
-              <span className="mr-2">🏔️</span>
+              <Mountain className="mr-2 h-5 w-5" />
               Explore Tour Packages
             </Button>
             
@@ -55,7 +56,7 @@ export default function Hero() {
               onClick={handleWhatsAppContact}
               className="w-full sm:w-auto bg-green-500 hover:bg-green-600 text-white text-lg px-8 py-4 font-semibold"
             >
-              <span className="mr-2">📱</span>
+              <MessageCircle className="mr-2 h-5 w-5" />
               Plan Your Trip
             </Button>
           </div>
@@ -66,21 +67,21 @@ export default function Hero() {
               onClick={handleCabBooking}
               className="text-white/80 hover:text-white transition-colors flex items-center"
             >
-              <span className="mr-1">🚗</span>
+              <Car className="mr-1 h-4 w-4" />
               Cab Booking
             </button>
             <a 
               href="/#contact"
               className="text-white/80 hover:text-white transition-colors flex items-center"
             >
-              <span className="mr-1">✉️</span>
+              <Mail className="mr-1 h-4 w-4" />
               Contact Us
             </a>
             <a 
               href="/about"
               className="text-white/80 hover:text-white transition-colors flex items-center"
             >
-              <span className="mr-1">ℹ️</span>
+              <Info className="mr-1 h-4 w-4" />
               About Us
             </a>
           </div>

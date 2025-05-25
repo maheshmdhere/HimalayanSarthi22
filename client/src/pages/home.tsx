@@ -4,6 +4,7 @@ import TourPackages from "@/components/tour-packages";
 import CabBooking from "@/components/cab-booking";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
+import { MessageCircle, ArrowUp, Users, Shield, Headphones, Tag } from "lucide-react";
 
 export default function Home() {
   return (
@@ -98,29 +99,29 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
                 {
-                  icon: "🏔️",
+                  icon: Shield,
                   title: "Local Expertise",
                   description: "15+ years of mountain tourism experience with deep local knowledge"
                 },
                 {
-                  icon: "👥",
+                  icon: Users,
                   title: "Happy Travelers",
                   description: "10,000+ satisfied customers with 4.8+ star average rating"
                 },
                 {
-                  icon: "🎧",
+                  icon: Headphones,
                   title: "24/7 Support",
                   description: "Round-the-clock customer support during your entire journey"
                 },
                 {
-                  icon: "🏷️",
+                  icon: Tag,
                   title: "Best Prices",
                   description: "Competitive pricing with no hidden charges or booking fees"
                 }
               ].map((feature, index) => (
                 <div key={index} className="text-center animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
                   <div className="bg-white/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                    <span className="text-3xl">{feature.icon}</span>
+                    <feature.icon className="h-8 w-8 text-white" />
                   </div>
                   <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
                   <p className="text-blue-100">{feature.description}</p>
@@ -193,7 +194,7 @@ export default function Home() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span className="text-2xl">📱</span>
+          <MessageCircle className="h-6 w-6" />
           <span className="ml-3 font-medium hidden group-hover:inline-block">Chat with us</span>
         </a>
       </div>
@@ -204,7 +205,7 @@ export default function Home() {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="bg-primary hover:bg-primary/90 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group"
         >
-          <span className="text-2xl">↑</span>
+          <ArrowUp className="h-6 w-6" />
           <span className="ml-3 font-medium hidden group-hover:inline-block">Back to top</span>
         </button>
       </div>

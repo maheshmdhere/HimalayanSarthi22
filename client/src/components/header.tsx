@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { MessageCircle, Menu } from "lucide-react";
 import logoPath from "@assets/logo.webp";
 
 export default function Header() {
@@ -51,7 +52,7 @@ export default function Header() {
               onClick={handleWhatsApp}
               className="bg-green-500 hover:bg-green-600 text-white"
             >
-              <span className="mr-2">📱</span>
+              <MessageCircle className="mr-2 h-4 w-4" />
               WhatsApp
             </Button>
           </div>
@@ -61,7 +62,7 @@ export default function Header() {
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
-                  <span className="text-xl">☰</span>
+                  <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
@@ -80,7 +81,7 @@ export default function Header() {
                     onClick={handleWhatsApp}
                     className="bg-green-500 hover:bg-green-600 text-white mx-3 mt-4"
                   >
-                    <span className="mr-2">📱</span>
+                    <MessageCircle className="mr-2 h-4 w-4" />
                     WhatsApp Inquiry
                   </Button>
                 </div>
