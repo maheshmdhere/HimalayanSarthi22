@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Phone, Menu } from "lucide-react";
-import logoPath from "@assets/logo.webp";
+import logoPath from "../../../1000139216-removebg-preview.webp";
 
 export default function Header() {
   const [location] = useLocation();

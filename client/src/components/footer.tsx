@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import logoPath from "@assets/logo.webp";
+import logoPath from "../../../1000139216-removebg-preview.webp";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
