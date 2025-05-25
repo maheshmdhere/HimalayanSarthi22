@@ -32,15 +32,24 @@ export default function TourPackages() {
     enabled: !!searchFilters,
   });
 
-  // Listen for search events from Hero component
+  // Listen for search events from Hero component and filter events from destination cards
   useEffect(() => {
     const handleSearch = (event: CustomEvent) => {
       setSearchFilters(event.detail);
       setActiveFilter("all");
     };
 
+    const handleFilter = (event: CustomEvent) => {
+      setActiveFilter(event.detail.category);
+      setSearchFilters(null);
+    };
+
     window.addEventListener("search-packages", handleSearch as EventListener);
-    return () => window.removeEventListener("search-packages", handleSearch as EventListener);
+    window.addEventListener("filter-packages", handleFilter as EventListener);
+    return () => {
+      window.removeEventListener("search-packages", handleSearch as EventListener);
+      window.removeEventListener("filter-packages", handleFilter as EventListener);
+    };
   }, []);
 
   const displayPackages = searchFilters ? searchResults || [] : packages;

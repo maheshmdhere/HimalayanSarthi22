@@ -1,28 +1,23 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useQuery } from "@tanstack/react-query";
-import type { TourPackage } from "@shared/schema";
 
 export default function Hero() {
-  const [destination, setDestination] = useState("");
-  const [duration, setDuration] = useState("");
-  const [budget, setBudget] = useState("");
-
-  const handleSearch = () => {
-    const params = new URLSearchParams();
-    if (destination && destination !== "all") params.append("destination", destination);
-    if (duration && duration !== "all") params.append("duration", duration);
-    if (budget && budget !== "all") params.append("budget", budget);
-    
-    // Scroll to packages section with search results
+  const handleViewPackages = () => {
     const packagesSection = document.getElementById("packages");
     if (packagesSection) {
       packagesSection.scrollIntoView({ behavior: "smooth" });
-      // Trigger search in TourPackages component
-      window.dispatchEvent(new CustomEvent("search-packages", {
-        detail: { destination, duration, budget }
-      }));
+    }
+  };
+
+  const handleWhatsAppContact = () => {
+    const message = "Hi! I'm interested in your mountain tour packages. Please share more details.";
+    const whatsappUrl = `https://wa.me/918872044136?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
+  const handleCabBooking = () => {
+    const cabSection = document.getElementById("cab-booking");
+    if (cabSection) {
+      cabSection.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -46,65 +41,48 @@ export default function Hero() {
             Premium mountain tourism experiences across Northern India. From Kashmir's valleys to Himachal's peaks, we craft unforgettable journeys.
           </p>
           
-          {/* Quick Search Bar */}
-          <div className="max-w-4xl mx-auto bg-white rounded-2xl p-4 md:p-6 shadow-2xl">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700 block">Destination</label>
-                <Select onValueChange={setDestination}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select Destination" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Destinations</SelectItem>
-                    <SelectItem value="himachal">Himachal Pradesh</SelectItem>
-                    <SelectItem value="kashmir">Kashmir</SelectItem>
-                    <SelectItem value="uttarakhand">Uttarakhand</SelectItem>
-                    <SelectItem value="religious">Religious Tours</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700 block">Duration</label>
-                <Select onValueChange={setDuration}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Any Duration" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">Any Duration</SelectItem>
-                    <SelectItem value="3-5">3-5 Days</SelectItem>
-                    <SelectItem value="6-8">6-8 Days</SelectItem>
-                    <SelectItem value="9-plus">9+ Days</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700 block">Budget</label>
-                <Select onValueChange={setBudget}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select Budget" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">Any Budget</SelectItem>
-                    <SelectItem value="under-10000">Under ₹10,000</SelectItem>
-                    <SelectItem value="10000-25000">₹10,000 - ₹25,000</SelectItem>
-                    <SelectItem value="25000-plus">₹25,000+</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700 block">&nbsp;</label>
-                <Button 
-                  onClick={handleSearch}
-                  className="w-full bg-primary hover:bg-primary/90 text-white"
-                >
-                  <span className="mr-2">🔍</span>Search Tours
-                </Button>
-              </div>
-            </div>
+          {/* Call to Action Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-lg mx-auto">
+            <Button 
+              onClick={handleViewPackages}
+              className="w-full sm:w-auto bg-white text-primary hover:bg-gray-100 text-lg px-8 py-4 font-semibold"
+            >
+              <span className="mr-2">🏔️</span>
+              Explore Tour Packages
+            </Button>
+            
+            <Button 
+              onClick={handleWhatsAppContact}
+              className="w-full sm:w-auto bg-green-500 hover:bg-green-600 text-white text-lg px-8 py-4 font-semibold"
+            >
+              <span className="mr-2">📱</span>
+              Plan Your Trip
+            </Button>
+          </div>
+          
+          {/* Quick Action Links */}
+          <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm">
+            <button 
+              onClick={handleCabBooking}
+              className="text-white/80 hover:text-white transition-colors flex items-center"
+            >
+              <span className="mr-1">🚗</span>
+              Cab Booking
+            </button>
+            <a 
+              href="/#contact"
+              className="text-white/80 hover:text-white transition-colors flex items-center"
+            >
+              <span className="mr-1">✉️</span>
+              Contact Us
+            </a>
+            <a 
+              href="/about"
+              className="text-white/80 hover:text-white transition-colors flex items-center"
+            >
+              <span className="mr-1">ℹ️</span>
+              About Us
+            </a>
           </div>
         </div>
       </div>

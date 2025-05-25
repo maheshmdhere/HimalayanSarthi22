@@ -45,7 +45,23 @@ export default function Home() {
                   category: "religious"
                 }
               ].map((destination, index) => (
-                <div key={destination.category} className="group cursor-pointer animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
+                <div 
+                  key={destination.category} 
+                  className="group cursor-pointer animate-slide-up" 
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                  onClick={() => {
+                    const packagesSection = document.getElementById("packages");
+                    if (packagesSection) {
+                      packagesSection.scrollIntoView({ behavior: "smooth" });
+                      // Trigger category filter
+                      setTimeout(() => {
+                        window.dispatchEvent(new CustomEvent("filter-packages", {
+                          detail: { category: destination.category }
+                        }));
+                      }, 500);
+                    }
+                  }}
+                >
                   <div className="relative overflow-hidden rounded-2xl shadow-lg image-hover-zoom">
                     <img 
                       src={destination.image} 
@@ -56,6 +72,9 @@ export default function Home() {
                       <div className="absolute bottom-4 left-4 text-white">
                         <h3 className="text-xl font-bold mb-1">{destination.name}</h3>
                         <p className="text-sm opacity-90">{destination.packages}</p>
+                      </div>
+                      <div className="absolute top-4 right-4 bg-white/20 rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span className="text-white text-sm">→</span>
                       </div>
                     </div>
                   </div>

@@ -11,7 +11,7 @@ export default function Header() {
   const navigation = [
     { name: "Tour Packages", href: "/#packages" },
     { name: "Cab Booking", href: "/#cab-booking" },
-    { name: "About Us", href: "/#about" },
+    { name: "About Us", href: "/about" },
     { name: "Contact", href: "/#contact" },
   ];
 
