@@ -192,7 +192,7 @@ export default function TourPackages() {
                       onClick={() => handleWhatsAppInquiry(pkg)}
                       className="bg-green-500 hover:bg-green-600 text-white"
                     >
-                      📱
+                      <MessageCircle className="h-4 w-4" />
                     </Button>
                   </div>
                 </div>
