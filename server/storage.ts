@@ -54,7 +54,7 @@ export class MemStorage implements IStorage {
         originalPrice: 24999,
         rating: "4.8",
         reviewCount: 124,
-        imageUrl: "https://images.unsplash.com/photo-1571115764595-644a1f56a55c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        imageUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         destinations: ["Shimla", "Manali", "Solang Valley", "Rohtang Pass"],
         inclusions: ["Accommodation", "Daily Breakfast", "Transportation", "Sightseeing", "Local Guide"],
         exclusions: ["Lunch & Dinner", "Personal Expenses", "Adventure Activities", "Travel Insurance"],
