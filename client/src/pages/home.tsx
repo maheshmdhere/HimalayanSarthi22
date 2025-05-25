@@ -185,8 +185,8 @@ export default function Home() {
       </main>
       <Footer />
       
-      {/* Floating WhatsApp Button */}
-      <div className="fixed bottom-6 right-6 z-50">
+      {/* Floating WhatsApp Button - Left Side */}
+      <div className="fixed bottom-6 left-6 z-50">
         <a 
           href="https://wa.me/918872044136" 
           className="bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group whatsapp-float"
@@ -196,6 +196,17 @@ export default function Home() {
           <span className="text-2xl">📱</span>
           <span className="ml-3 font-medium hidden group-hover:inline-block">Chat with us</span>
         </a>
+      </div>
+
+      {/* Floating Back to Top Button - Right Side */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <button 
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="bg-primary hover:bg-primary/90 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group"
+        >
+          <span className="text-2xl">↑</span>
+          <span className="ml-3 font-medium hidden group-hover:inline-block">Back to top</span>
+        </button>
       </div>
     </div>
   );
