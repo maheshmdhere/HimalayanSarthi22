@@ -77,7 +77,7 @@ export default function PackageDetails() {
           <img 
             src={tourPackage.imageUrl} 
             alt={tourPackage.title}
-            className="w-full h-64 md:h-96 object-cover"
+            className="w-full h-64 md:h-96 object-contain"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent">
             <div className="absolute bottom-6 left-6 text-white">

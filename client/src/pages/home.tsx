@@ -24,25 +24,25 @@ export default function Home() {
                 {
                   name: "Himachal Pradesh",
                   packages: "8 Tour Packages",
-                  image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+                  image: "/media/manali.jpg",
                   category: "himachal"
                 },
                 {
                   name: "Kashmir",
                   packages: "7 Tour Packages",
-                  image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+                  image: "media/kashmir.jpeg",
                   category: "kashmir"
                 },
                 {
                   name: "Uttarakhand",
                   packages: "8 Tour Packages",
-                  image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+                  image: "media/uttarakhand.jpg",
                   category: "uttarakhand"
                 },
                 {
                   name: "Religious Tours",
                   packages: "7 Tour Packages",
-                  image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+                  image: "media/shimla amritsar.jpg",
                   category: "religious"
                 }
               ].map((destination, index) => (
