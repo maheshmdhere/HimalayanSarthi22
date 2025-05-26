@@ -17,16 +17,16 @@ export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
-
+  
   getTourPackages(): Promise<TourPackage[]>;
   getTourPackagesByCategory(category: string): Promise<TourPackage[]>;
   getTourPackage(id: number): Promise<TourPackage | undefined>;
   createTourPackage(tourPackage: InsertTourPackage): Promise<TourPackage>;
-
+  
   getCabServices(): Promise<CabService[]>;
   getCabService(id: number): Promise<CabService | undefined>;
   createCabService(cabService: InsertCabService): Promise<CabService>;
-
+  
   createInquiry(inquiry: InsertInquiry): Promise<Inquiry>;
   getInquiries(): Promise<Inquiry[]>;
 }
@@ -342,609 +342,43 @@ export class MemStorage implements IStorage {
 
     // Initialize cab services
     const cabServices: Omit<CabService, "id" | "createdAt">[] = [
-          "Special spring tour during the famous tulip festival at Indira Gandhi Memorial Tulip Garden.",
-        duration: "5 Days / 4 Nights",
-        price: 22999,
-        originalPrice: 29999,
-        rating: "4.8",
-        reviewCount: 92,
-        imageUrl:
-          "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Srinagar", "Tulip Garden", "Cheshmashahi"],
-        inclusions: [
-          "Hotel Stay",
-          "Festival Entry",
-          "Garden Tour",
-          "Transportation",
-        ],
-        exclusions: ["Meals", "Personal Expenses", "Photography Charges"],
-        itinerary: [
-          "Day 1: Arrival and Dal Lake",
-          "Day 2: Tulip Garden festival",
-          "Day 3: Mughal Gardens tour",
-          "Day 4: Gulmarg day trip",
-          "Day 5: Departure",
-        ],
-        isPopular: false,
-      },
-      {
-        title: "Kashmir Winter Wonderland",
-        category: "kashmir",
-        description:
-          "Experience Kashmir in winter with snow activities, traditional Kangri warming, and winter sports.",
-        duration: "6 Days / 5 Nights",
-        price: 26999,
-        originalPrice: 34999,
-        rating: "4.5",
-        reviewCount: 73,
-        imageUrl:
-          "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Srinagar", "Gulmarg", "Dachigam"],
-        inclusions: [
-          "Heated Accommodation",
-          "Winter Gear",
-          "Snow Activities",
-          "Kangri Experience",
-        ],
-        exclusions: [
-          "Heavy Winter Clothing",
-          "Personal Expenses",
-          "Medical Kit",
-        ],
-        itinerary: [
-          "Day 1: Winter arrival in Srinagar",
-          "Day 2: Frozen Dal Lake experience",
-          "Day 3: Gulmarg snow activities",
-          "Day 4: Winter wildlife at Dachigam",
-          "Day 5: Traditional winter culture",
-          "Day 6: Departure",
-        ],
-        isPopular: false,
-      },
-
-      // Uttarakhand Packages
-      {
-        title: "Rishikesh Haridwar Spiritual",
-        category: "uttarakhand",
-        description:
-          "Sacred journey to the yoga capital and holy city with Ganga Aarti, adventure sports, and spiritual experiences.",
-        duration: "5 Days / 4 Nights",
-        price: 15999,
-        originalPrice: 21999,
-        rating: "4.7",
-        reviewCount: 156,
-        imageUrl:
-          "https://images.unsplash.com/photo-1544946503-7ea5657e2c20?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Rishikesh", "Haridwar", "Mussoorie"],
-        inclusions: [
-          "Hotel Stay",
-          "Daily Breakfast",
-          "Ganga Aarti",
-          "Temple Visits",
-          "Transportation",
-        ],
-        exclusions: [
-          "Lunch & Dinner",
-          "Adventure Activities",
-          "Personal Expenses",
-        ],
-        itinerary: [
-          "Day 1: Arrival in Rishikesh",
-          "Day 2: Rishikesh adventure activities",
-          "Day 3: Rishikesh to Haridwar",
-          "Day 4: Haridwar to Mussoorie",
-          "Day 5: Departure from Mussoorie",
-        ],
-        isPopular: true,
-      },
-      {
-        title: "Char Dham Yatra Complete",
-        category: "uttarakhand",
-        description:
-          "Complete spiritual circuit covering all four sacred Dhams - Yamunotri, Gangotri, Kedarnath, and Badrinath.",
-        duration: "12 Days / 11 Nights",
-        price: 48999,
-        originalPrice: 58999,
-        rating: "4.8",
-        reviewCount: 234,
-        imageUrl:
-          "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Yamunotri", "Gangotri", "Kedarnath", "Badrinath"],
-        inclusions: [
-          "Accommodation",
-          "All Meals",
-          "Helicopter (if needed)",
-          "Ponies",
-          "Guide",
-        ],
-        exclusions: [
-          "Personal Expenses",
-          "Tips",
-          "Medical Expenses",
-          "Travel Insurance",
-        ],
-        itinerary: [
-          "Day 1-2: Delhi to Yamunotri",
-          "Day 3-4: Yamunotri to Gangotri",
-          "Day 5-7: Gangotri to Kedarnath",
-          "Day 8-10: Kedarnath to Badrinath",
-          "Day 11-12: Badrinath to Delhi",
-        ],
-        isPopular: true,
-      },
-      {
-        title: "Valley of Flowers Trek",
-        category: "uttarakhand",
-        description:
-          "UNESCO World Heritage trek through the Valley of Flowers with diverse alpine flora and Hemkund Sahib.",
-        duration: "8 Days / 7 Nights",
-        price: 28999,
-        originalPrice: 36999,
-        rating: "4.9",
-        reviewCount: 89,
-        imageUrl:
-          "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Valley of Flowers", "Hemkund Sahib", "Govindghat"],
-        inclusions: [
-          "Camping",
-          "All Meals",
-          "Trek Guide",
-          "Permits",
-          "Medical Kit",
-        ],
-        exclusions: [
-          "Personal Gear",
-          "Tips",
-          "Personal Expenses",
-          "Travel Insurance",
-        ],
-        itinerary: [
-          "Day 1: Delhi to Haridwar",
-          "Day 2: Haridwar to Govindghat",
-          "Day 3: Trek to Ghangaria",
-          "Day 4: Valley of Flowers",
-          "Day 5: Hemkund Sahib",
-          "Day 6-7: Return trek",
-          "Day 8: Return to Delhi",
-        ],
-        isPopular: false,
-      },
-      {
-        title: "Nainital Jim Corbett",
-        category: "uttarakhand",
-        description:
-          "Perfect combination of hill station beauty and wildlife safari in India's oldest national park.",
-        duration: "6 Days / 5 Nights",
-        price: 19999,
-        originalPrice: 26999,
-        rating: "4.6",
-        reviewCount: 167,
-        imageUrl:
-          "https://images.unsplash.com/photo-1571115764595-644a1f56a55c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Nainital", "Jim Corbett", "Bhimtal", "Naukuchiatal"],
-        inclusions: [
-          "Hotel Stay",
-          "Breakfast",
-          "Safari",
-          "Boating",
-          "Transportation",
-        ],
-        exclusions: [
-          "Lunch & Dinner",
-          "Personal Expenses",
-          "Additional Activities",
-        ],
-        itinerary: [
-          "Day 1: Arrival in Nainital",
-          "Day 2: Nainital local sightseeing",
-          "Day 3: Nainital to Jim Corbett",
-          "Day 4: Corbett wildlife safari",
-          "Day 5: Corbett to Bhimtal",
-          "Day 6: Return to Delhi",
-        ],
-        isPopular: true,
-      },
-      {
-        title: "Auli Skiing Adventure",
-        category: "uttarakhand",
-        description:
-          "Winter sports paradise with skiing, snowboarding, and cable car rides with Himalayan views.",
-        duration: "5 Days / 4 Nights",
-        price: 23999,
-        originalPrice: 31999,
-        rating: "4.7",
-        reviewCount: 98,
-        imageUrl:
-          "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Auli", "Joshimath", "Badrinath"],
-        inclusions: [
-          "Hotel Stay",
-          "Skiing Equipment",
-          "Cable Car",
-          "Instructor",
-          "All Meals",
-        ],
-        exclusions: ["Personal Gear", "Medical Kit", "Additional Lessons"],
-        itinerary: [
-          "Day 1: Delhi to Joshimath",
-          "Day 2: Joshimath to Auli",
-          "Day 3: Skiing at Auli",
-          "Day 4: Cable car and sightseeing",
-          "Day 5: Return to Delhi",
-        ],
-        isPopular: false,
-      },
-      {
-        title: "Kedarnath Helicopter Tour",
-        category: "uttarakhand",
-        description:
-          "Comfortable helicopter journey to Kedarnath temple avoiding the strenuous trek.",
-        duration: "3 Days / 2 Nights",
-        price: 35999,
-        originalPrice: 42999,
-        rating: "4.8",
-        reviewCount: 67,
-        imageUrl:
-          "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Kedarnath", "Phata", "Guptkashi"],
-        inclusions: [
-          "Helicopter Ride",
-          "VIP Darshan",
-          "Hotel Stay",
-          "All Meals",
-        ],
-        exclusions: ["Personal Expenses", "Tips", "Travel Insurance"],
-        itinerary: [
-          "Day 1: Delhi to Phata, helicopter to Kedarnath",
-          "Day 2: Kedarnath darshan and return",
-          "Day 3: Return to Delhi",
-        ],
-        isPopular: false,
-      },
-      {
-        title: "Mussoorie Dhanaulti Hill Escape",
-        category: "uttarakhand",
-        description:
-          "Queen of Hills experience with colonial charm, scenic beauty, and peaceful hill station vibes.",
-        duration: "4 Days / 3 Nights",
-        price: 14999,
-        originalPrice: 19999,
-        rating: "4.5",
-        reviewCount: 134,
-        imageUrl:
-          "https://images.unsplash.com/photo-1626116651613-58fb9de7ea1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Mussoorie", "Dhanaulti", "Kempty Falls"],
-        inclusions: [
-          "Hotel Stay",
-          "Breakfast",
-          "Cable Car",
-          "Local Sightseeing",
-        ],
-        exclusions: ["Lunch & Dinner", "Personal Expenses", "Shopping"],
-        itinerary: [
-          "Day 1: Arrival in Mussoorie",
-          "Day 2: Mussoorie sightseeing",
-          "Day 3: Dhanaulti day trip",
-          "Day 4: Departure",
-        ],
-        isPopular: false,
-      },
-      {
-        title: "Haridwar Rishikesh Yoga Retreat",
-        category: "uttarakhand",
-        description:
-          "Spiritual and wellness retreat focusing on yoga, meditation, and Ayurvedic treatments.",
-        duration: "7 Days / 6 Nights",
-        price: 18999,
-        originalPrice: 25999,
-        rating: "4.6",
-        reviewCount: 178,
-        imageUrl:
-          "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Rishikesh", "Haridwar", "Beatles Ashram"],
-        inclusions: [
-          "Ashram Stay",
-          "Yoga Classes",
-          "Meditation",
-          "Ayurvedic Meals",
-          "Massage",
-        ],
-        exclusions: ["Personal Expenses", "Additional Treatments", "Shopping"],
-        itinerary: [
-          "Day 1: Arrival and orientation",
-          "Day 2-5: Daily yoga and meditation",
-          "Day 6: Ganga Aarti ceremony",
-          "Day 7: Departure",
-        ],
-        isPopular: true,
-      },
-
-      // Religious Packages
-      {
-        title: "Golden Temple & Char Dham",
-        category: "religious",
-        description:
-          "Combined spiritual journey to Golden Temple Amritsar and the sacred Char Dham circuit in Uttarakhand.",
-        duration: "8 Days / 7 Nights",
-        price: 28999,
-        originalPrice: 36999,
-        rating: "4.9",
-        reviewCount: 203,
-        imageUrl:
-          "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Amritsar", "Kedarnath", "Badrinath"],
-        inclusions: [
-          "Temple Accommodation",
-          "Langar Meals",
-          "VIP Darshan",
-          "Transportation",
-        ],
-        exclusions: ["Personal Expenses", "Donations", "Travel Insurance"],
-        itinerary: [
-          "Day 1: Arrival in Amritsar",
-          "Day 2: Golden Temple experience",
-          "Day 3: Travel to Uttarakhand",
-          "Day 4-5: Kedarnath pilgrimage",
-          "Day 6-7: Badrinath darshan",
-          "Day 8: Return journey",
-        ],
-        isPopular: true,
-      },
-      {
-        title: "Vaishno Devi Kashmir Combo",
-        category: "religious",
-        description:
-          "Spiritual pilgrimage to Mata Vaishno Devi combined with Kashmir sightseeing for a complete experience.",
-        duration: "7 Days / 6 Nights",
-        price: 26999,
-        originalPrice: 34999,
-        rating: "4.7",
-        reviewCount: 145,
-        imageUrl:
-          "https://images.unsplash.com/photo-1580477667995-2ada69ac26b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Katra", "Vaishno Devi", "Srinagar", "Gulmarg"],
-        inclusions: [
-          "Hotel Stay",
-          "Helicopter Ride",
-          "VIP Darshan",
-          "Kashmir Tour",
-        ],
-        exclusions: ["Personal Expenses", "Donations", "Additional Activities"],
-        itinerary: [
-          "Day 1: Arrival in Katra",
-          "Day 2: Vaishno Devi pilgrimage",
-          "Day 3: Katra to Srinagar",
-          "Day 4: Srinagar sightseeing",
-          "Day 5: Gulmarg day trip",
-          "Day 6: Dal Lake and gardens",
-          "Day 7: Departure",
-        ],
-        isPopular: true,
-      },
-      {
-        title: "Kumbh Mela Special Package",
-        category: "religious",
-        description:
-          "Once-in-a-lifetime spiritual experience at the Kumbh Mela with VIP arrangements and guided tours.",
-        duration: "5 Days / 4 Nights",
-        price: 22999,
-        originalPrice: 29999,
-        rating: "4.8",
-        reviewCount: 167,
-        imageUrl:
-          "https://images.unsplash.com/photo-1544946503-7ea5657e2c20?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Allahabad/Haridwar", "Triveni Sangam", "Akharas"],
-        inclusions: [
-          "VIP Accommodation",
-          "Guided Tours",
-          "Security",
-          "All Meals",
-        ],
-        exclusions: ["Personal Expenses", "Donations", "Medical Kit"],
-        itinerary: [
-          "Day 1: Arrival and orientation",
-          "Day 2: Shahi Snan experience",
-          "Day 3: Akhara visits",
-          "Day 4: Cultural programs",
-          "Day 5: Departure",
-        ],
-        isPopular: false,
-      },
-      {
-        title: "Shirdi Ajanta Ellora",
-        category: "religious",
-        description:
-          "Spiritual journey to Shirdi Sai Baba temple combined with UNESCO World Heritage Ajanta-Ellora caves.",
-        duration: "6 Days / 5 Nights",
-        price: 24999,
-        originalPrice: 31999,
-        rating: "4.6",
-        reviewCount: 123,
-        imageUrl:
-          "https://images.unsplash.com/photo-1587474260584-136574528ed5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Shirdi", "Ajanta", "Ellora", "Aurangabad"],
-        inclusions: [
-          "Hotel Stay",
-          "VIP Darshan",
-          "Cave Entry",
-          "Guide",
-          "Transportation",
-        ],
-        exclusions: ["Meals", "Personal Expenses", "Camera Charges"],
-        itinerary: [
-          "Day 1: Arrival in Shirdi",
-          "Day 2: Shirdi temple visits",
-          "Day 3: Shirdi to Aurangabad",
-          "Day 4: Ajanta Caves",
-          "Day 5: Ellora Caves",
-          "Day 6: Departure",
-        ],
-        isPopular: false,
-      },
-      {
-        title: "Tirupati Tirumala Balaji",
-        category: "religious",
-        description:
-          "Sacred pilgrimage to Lord Venkateshwara at Tirupati with VIP darshan and accommodation arrangements.",
-        duration: "4 Days / 3 Nights",
-        price: 18999,
-        originalPrice: 24999,
-        rating: "4.8",
-        reviewCount: 189,
-        imageUrl:
-          "https://images.unsplash.com/photo-1583979302179-64b8b783abce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Tirupati", "Tirumala", "Chandragiri"],
-        inclusions: ["Hotel Stay", "VIP Darshan", "Prasadam", "Transportation"],
-        exclusions: ["Personal Expenses", "Donations", "Additional Pujas"],
-        itinerary: [
-          "Day 1: Arrival in Tirupati",
-          "Day 2: Tirumala darshan",
-          "Day 3: Local temple tour",
-          "Day 4: Departure",
-        ],
-        isPopular: true,
-      },
-      {
-        title: "Dwarka Somnath Gujarat",
-        category: "religious",
-        description:
-          "Pilgrimage to the sacred Dwarka and Somnath temples in Gujarat with coastal beauty and spirituality.",
-        duration: "6 Days / 5 Nights",
-        price: 21999,
-        originalPrice: 28999,
-        rating: "4.5",
-        reviewCount: 98,
-        imageUrl:
-          "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Dwarka", "Somnath", "Nageshwar", "Bet Dwarka"],
-        inclusions: ["Hotel Stay", "Temple Visits", "Boat Ride", "All Meals"],
-        exclusions: ["Personal Expenses", "Donations", "Shopping"],
-        itinerary: [
-          "Day 1: Arrival in Dwarka",
-          "Day 2: Dwarka temple and Bet Dwarka",
-          "Day 3: Dwarka to Somnath",
-          "Day 4: Somnath temple and beach",
-          "Day 5: Nageshwar Jyotirlinga",
-          "Day 6: Departure",
-        ],
-        isPopular: false,
-      },
-      {
-        title: "Mathura Vrindavan Krishna",
-        category: "religious",
-        description:
-          "Complete Krishna circuit covering Mathura, Vrindavan, and Gokul with temple visits and cultural experiences.",
-        duration: "5 Days / 4 Nights",
-        price: 16999,
-        originalPrice: 22999,
-        rating: "4.7",
-        reviewCount: 156,
-        imageUrl:
-          "https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Mathura", "Vrindavan", "Gokul", "Govardhan"],
-        inclusions: [
-          "Heritage Hotel",
-          "Temple Visits",
-          "Cultural Programs",
-          "Meals",
-        ],
-        exclusions: ["Personal Expenses", "Donations", "Shopping"],
-        itinerary: [
-          "Day 1: Arrival in Mathura",
-          "Day 2: Mathura temple tour",
-          "Day 3: Vrindavan exploration",
-          "Day 4: Gokul and Govardhan",
-          "Day 5: Departure",
-        ],
-        isPopular: false,
-      },
-    ];
-
-    packages.forEach((pkg, index) => {
-      const tourPackage: TourPackage = {
-        ...pkg,
-        id: this.currentPackageId++,
-        createdAt: new Date(),
-      };
-      this.tourPackages.set(tourPackage.id, tourPackage);
-    });
-
-    // Initialize cab services
-    const cabs: Omit<CabService, "id">[] = [
       {
         name: "Sedan",
         type: "sedan",
         dailyRate: 3500,
         passengers: 4,
-        luggage: "2 Large Bags",
-        features: [
-          "AC",
-          "Music System",
-          "Professional Driver",
-          "Fuel Included",
-        ],
-        imageUrl:
-          "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200",
-        description:
-          "Comfortable sedan for small groups with air conditioning and entertainment system.",
+        luggage: 2,
+        features: ["AC", "GPS", "Music System"],
+        description: "Comfortable sedan for city tours and short trips",
+        imageUrl: "https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
-        name: "Ertiga",
-        type: "ertiga",
-        dailyRate: 4500,
-        passengers: 6,
-        luggage: "4 Large Bags",
-        features: [
-          "AC",
-          "Entertainment System",
-          "Spacious Seating",
-          "GPS Navigation",
-        ],
-        imageUrl:
-          "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200",
-        description:
-          "Perfect family vehicle with ample space for passengers and luggage.",
-      },
-      {
-        name: "Innova Crysta",
-        type: "crysta",
+        name: "SUV",
+        type: "suv",
         dailyRate: 5500,
         passengers: 7,
-        luggage: "5 Large Bags",
-        features: [
-          "Premium Comfort",
-          "Advanced AC",
-          "Captain Seats",
-          "Premium Audio",
-        ],
-        imageUrl:
-          "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200",
-        description:
-          "Premium MPV offering superior comfort for longer mountain journeys.",
+        luggage: 4,
+        features: ["AC", "GPS", "Music System", "4WD"],
+        description: "Spacious SUV perfect for family trips and hill stations",
+        imageUrl: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
-        name: "Highcross",
-        type: "highcross",
-        dailyRate: 6000,
-        passengers: 7,
-        luggage: "6 Large Bags",
-        features: [
-          "Luxury Features",
-          "Premium Interior",
-          "Advanced Safety",
-          "Superior Comfort",
-        ],
-        imageUrl:
-          "https://images.unsplash.com/photo-1581540222194-0def2dda95b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200",
-        description:
-          "Luxury SUV with premium features for the most comfortable mountain travel experience.",
-      },
+        name: "Tempo Traveller",
+        type: "van",
+        dailyRate: 8500,
+        passengers: 12,
+        luggage: 8,
+        features: ["AC", "GPS", "Music System", "Push Back Seats"],
+        description: "Large vehicle for group travel and tour packages",
+        imageUrl: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      }
     ];
 
-    cabs.forEach((cab) => {
+    cabServices.forEach((cab) => {
       const cabService: CabService = {
         ...cab,
         id: this.currentCabId++,
+        createdAt: new Date(),
       };
       this.cabServices.set(cabService.id, cabService);
     });
@@ -955,14 +389,17 @@ export class MemStorage implements IStorage {
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    for (const user of this.users.values()) {
+      if (user.username === username) {
+        return user;
+      }
+    }
+    return undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = this.currentUserId++;
-    const user: User = { ...insertUser, id };
+    const user: User = { ...insertUser, id, createdAt: new Date() };
     this.users.set(id, user);
     return user;
   }
@@ -972,18 +409,14 @@ export class MemStorage implements IStorage {
   }
 
   async getTourPackagesByCategory(category: string): Promise<TourPackage[]> {
-    return Array.from(this.tourPackages.values()).filter(
-      (pkg) => pkg.category === category,
-    );
+    return Array.from(this.tourPackages.values()).filter(pkg => pkg.category === category);
   }
 
   async getTourPackage(id: number): Promise<TourPackage | undefined> {
     return this.tourPackages.get(id);
   }
 
-  async createTourPackage(
-    tourPackage: InsertTourPackage,
-  ): Promise<TourPackage> {
+  async createTourPackage(tourPackage: InsertTourPackage): Promise<TourPackage> {
     const id = this.currentPackageId++;
     const newPackage: TourPackage = {
       ...tourPackage,
@@ -1004,7 +437,7 @@ export class MemStorage implements IStorage {
 
   async createCabService(cabService: InsertCabService): Promise<CabService> {
     const id = this.currentCabId++;
-    const newCabService: CabService = { ...cabService, id };
+    const newCabService: CabService = { ...cabService, id, createdAt: new Date() };
     this.cabServices.set(id, newCabService);
     return newCabService;
   }

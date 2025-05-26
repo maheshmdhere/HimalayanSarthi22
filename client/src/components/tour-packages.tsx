@@ -172,15 +172,6 @@ export default function TourPackages() {
                 <p className="text-gray-600 text-sm mb-4">{pkg.duration} | {pkg.destinations.slice(0, 3).join(" - ")}</p>
                 
                 <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-2xl font-bold text-gray-900">₹{pkg.price.toLocaleString()}</span>
-                    <span className="text-gray-500 text-sm ml-1">per person</span>
-                    {pkg.originalPrice && (
-                      <div className="text-sm text-gray-500">
-                        <span className="line-through">₹{pkg.originalPrice.toLocaleString()}</span>
-                      </div>
-                    )}
-                  </div>
                   <div className="flex space-x-2">
                     <Link href={`/package/${pkg.id}`}>
                       <Button variant="outline" size="sm">
