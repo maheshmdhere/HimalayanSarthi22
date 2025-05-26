@@ -59,10 +59,10 @@ export class MemStorage implements IStorage {
     const packages: Omit<TourPackage, "id" | "createdAt">[] = [
       // Himachal Pradesh Packages
       {
-        title: "Shimla Manali Paradise",
+        title: "1 Shimla Manali Paradise",
         category: "himachal",
         description:
-          "Experience the best of Himachal Pradesh with this comprehensive tour covering the colonial charm of Shimla and the adventure hub of Manali.",
+          "1 Experience the best of Himachal Pradesh with this comprehensive tour covering the colonial charm of Shimla and the adventure hub of Manali.",
         duration: "6 Days / 5 Nights",
         price: 18999,
         originalPrice: 24999,
@@ -242,35 +242,6 @@ export class MemStorage implements IStorage {
           "Day 4: Departure",
         ],
         isPopular: true,
-      },
-      {
-        title: "Chamba Bharmour Heritage",
-        category: "himachal",
-        description:
-          "Explore the ancient heritage of Chamba and Bharmour with their historic temples and traditional culture.",
-        duration: "5 Days / 4 Nights",
-        price: 16999,
-        originalPrice: 21999,
-        rating: "4.4",
-        reviewCount: 45,
-        imageUrl:
-          "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        destinations: ["Chamba", "Bharmour", "Manimahesh"],
-        inclusions: [
-          "Heritage Hotel Stay",
-          "All Meals",
-          "Guide",
-          "Transportation",
-        ],
-        exclusions: ["Personal Expenses", "Tips", "Travel Insurance"],
-        itinerary: [
-          "Day 1: Arrival in Chamba",
-          "Day 2: Chamba heritage walk",
-          "Day 3: Chamba to Bharmour",
-          "Day 4: Manimahesh Lake trek",
-          "Day 5: Return journey",
-        ],
-        isPopular: false,
       },
       {
         title: "Kullu Manikaran Spiritual",
