@@ -172,18 +172,19 @@ export default function TourPackages() {
                 <p className="text-gray-600 text-sm mb-4">{pkg.duration} | {pkg.destinations.slice(0, 3).join(" - ")}</p>
                 
                 <div className="flex items-center justify-between">
-                  <div className="flex space-x-2">
-                    <Link href={`/package/${pkg.id}`}>
-                      <Button variant="outline" size="sm">
+                  <div className="flex space-x-2 w-full">
+                    <Link href={`/package/${pkg.id}`} className="flex-1">
+                      <Button variant="outline" size="sm" className="w-full">
                         View Details
                       </Button>
                     </Link>
                     <Button 
                       size="sm"
                       onClick={() => handleWhatsAppInquiry(pkg)}
-                      className="bg-green-500 hover:bg-green-600 text-white"
+                      className="bg-green-500 hover:bg-green-600 text-white flex-1"
                     >
-                      <MessageCircle className="h-4 w-4" />
+                      <MessageCircle className="h-4 w-4 mr-1" />
+                      WhatsApp
                     </Button>
                   </div>
                 </div>
