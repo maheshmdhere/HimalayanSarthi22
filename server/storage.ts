@@ -66,7 +66,7 @@ export class MemStorage implements IStorage {
         originalPrice: null,
         rating: "4.5",
         reviewCount: 0,
-        imageUrl: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        imageUrl: "media/ayodhya.jpg",
         destinations: ["Mathura", "Vrindavan", "Ayodhya"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing"],
         exclusions: ["Meals", "Personal Expenses"],

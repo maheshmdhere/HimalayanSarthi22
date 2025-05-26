@@ -27,7 +27,7 @@ export default function Header() {
             <img 
               src={logoPath} 
               alt="Himalayan Sarthi Logo" 
-              className="h-13 w-auto"
+              className="h-12 w-auto"
             />
           </Link>
 
