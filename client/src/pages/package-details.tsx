@@ -195,22 +195,6 @@ export default function PackageDetails() {
                   <CardTitle>Book This Package</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <div className="text-center">
-                    <div className="flex items-baseline justify-center space-x-2">
-                      <span className="text-3xl font-bold text-primary">₹{tourPackage.price.toLocaleString()}</span>
-                      <span className="text-gray-500">per person</span>
-                    </div>
-                    {tourPackage.originalPrice && (
-                      <p className="text-sm text-gray-500 mt-1">
-                        <span className="line-through">₹{tourPackage.originalPrice.toLocaleString()}</span>
-                        <span className="ml-2 text-green-600 font-semibold">
-                          Save ₹{(tourPackage.originalPrice - tourPackage.price).toLocaleString()}
-                        </span>
-                      </p>
-                    )}
-                  </div>
-
-                  <Separator />
 
                   <div className="space-y-3">
                     <div className="flex justify-between">
