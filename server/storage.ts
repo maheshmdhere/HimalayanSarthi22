@@ -55,7 +55,7 @@ export class MemStorage implements IStorage {
   }
 
   private initializeData() {
-    // Initialize tour packages
+    // Initialize tour packages - only your new packages
     const packages: Omit<TourPackage, "id" | "createdAt">[] = [
       {
         title: "Ayodhya Dham",
@@ -178,7 +178,7 @@ export class MemStorage implements IStorage {
         isPopular: true,
       },
       {
-        title: "Kinnour Spiti Tour (10 Days)",
+        title: "Kinnour Spiti Tour",
         category: "himachal",
         description: "Extended adventure through Kinnaur and Spiti valleys covering Sangla, Chitkul, Tabo, Kaza, and Chandertal Lake. Experience the high altitude desert landscapes.",
         duration: "9 Nights 10 Days",
@@ -189,7 +189,7 @@ export class MemStorage implements IStorage {
         imageUrl: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         destinations: ["Narkanda", "Sangla", "Chitkul", "Tabo", "Kaza", "Langza", "Komic", "Hikkim", "Chandertal", "Manali"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing"],
-        exclusions: ["Meals", "Personal Expenses", "AC not allowed in Himachal only in plane area"],
+        exclusions: ["Meals", "Personal Expenses"],
         itinerary: [
           "Day 1: Pickup from Chandigarh Railway station/Airport and proceed to Narkanda on the way visit Timber trail, Sankatmochan temple and Shimla after 188 km journey check in hotel",
           "Day 2: After breakfast proceed to Sangla. On the way visit Sarahan for Darshan Bhimakali Temple and after 190 km check in hotel",
@@ -205,7 +205,7 @@ export class MemStorage implements IStorage {
         isPopular: true,
       },
       {
-        title: "Kinnour Spiti Tour (9 Days)",
+        title: "Kinnour Spiti Tour (8 Nights 9 Days)",
         category: "himachal",
         description: "Classic Kinnaur and Spiti valley tour covering the essential destinations with monasteries and high altitude villages.",
         duration: "8 Nights 9 Days",
@@ -269,7 +269,7 @@ export class MemStorage implements IStorage {
         imageUrl: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         destinations: ["Shimla", "Kufri", "Kullu", "Manali", "Solang Valley", "Dharamshala", "Dalhousie", "Khajjiar"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing"],
-        exclusions: ["Meals", "Personal Expenses", "Rohtang, Sissu, Khoksar, Atal Tunnel, Hamta Pass, Manikaran not included"],
+        exclusions: ["Meals", "Personal Expenses", "Rohtang, Sissu, Khoksar, Atal Tunnel, Hamta Pass, Manikaran not included", "AC not provide in Himachal only in plane area"],
         itinerary: [
           "Day 1: Pick up from Chandigarh Airport/Railway station and proceed to Shimla. On the way visit Timber trail. After 110 km journey check in hotel",
           "Day 2: After breakfast proceed to sight seeing Kufri, Adventure Resort,Green Valley View, Jaakhoo Temple, Mall road, Lakkar bazaar, Kalibari temple",
@@ -295,7 +295,7 @@ export class MemStorage implements IStorage {
         imageUrl: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         destinations: ["Shimla", "Kufri", "Kullu", "Manali", "Solang Valley"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing"],
-        exclusions: ["Meals", "Personal Expenses", "Rohtang, Atal tunnel, Koksar, Sissu, Hamta Pass, Manikaran not included"],
+        exclusions: ["Meals", "Personal Expenses", "Rohtang, Atal tunnel, Koksar, Sissu, Hamta Pass, Manikaran not included", "AC not allowed in Himachal only in plane area"],
         itinerary: [
           "Day 1: Pickup from Chandigarh railway station and proceed to Manali and after 320 km journey check in hotel",
           "Day 2: After breakfast proceed to Snow point, Solang Valley, Vashishtha Temple and back to hotel",
@@ -318,7 +318,7 @@ export class MemStorage implements IStorage {
         imageUrl: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         destinations: ["Great Himalayan Century", "Waterfall", "Kullu", "Manali", "Solang Valley"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing"],
-        exclusions: ["Meals", "Personal Expenses", "Rohtang, Sissu, Khoksar, Atal Tunnel, Hamta Pass, Manikaran not included"],
+        exclusions: ["Meals", "Personal Expenses", "Rohtang, Sissu, Khoksar, Atal Tunnel, Hamta Pass, Manikaran not included", "AC not provide in Himachal only in plane area"],
         itinerary: [
           "Day 1: Pickup from Chandigarh and proceed to Manali on the way visit Sundernagar Lake Kullu Town, Shawl Factory outlets and after 275 km journey check in hotel",
           "Day 2: After breakfast proceed to Snow point, Solang Valley, Vashishtha Temple and back to hotel",
@@ -347,7 +347,7 @@ export class MemStorage implements IStorage {
         type: "sedan",
         dailyRate: 3500,
         passengers: 4,
-        luggage: 2,
+        luggage: "2",
         features: ["AC", "GPS", "Music System"],
         description: "Comfortable sedan for city tours and short trips",
         imageUrl: "https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
@@ -357,7 +357,7 @@ export class MemStorage implements IStorage {
         type: "suv",
         dailyRate: 5500,
         passengers: 7,
-        luggage: 4,
+        luggage: "4",
         features: ["AC", "GPS", "Music System", "4WD"],
         description: "Spacious SUV perfect for family trips and hill stations",
         imageUrl: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
@@ -367,7 +367,7 @@ export class MemStorage implements IStorage {
         type: "van",
         dailyRate: 8500,
         passengers: 12,
-        luggage: 8,
+        luggage: "8",
         features: ["AC", "GPS", "Music System", "Push Back Seats"],
         description: "Large vehicle for group travel and tour packages",
         imageUrl: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
