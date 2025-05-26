@@ -142,12 +142,17 @@ export default function TourPackages() {
               className="card-hover animate-slide-up overflow-hidden" 
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="image-hover-zoom">
+              <div className="image-hover-zoom relative">
                 <img 
                   src={pkg.imageUrl} 
                   alt={pkg.title}
                   className="w-full h-48 object-cover"
                 />
+                {pkg.isPopular && (
+                  <Badge className="absolute top-2 right-2 bg-red-100 text-red-800 shadow-md">
+                    🔥 Popular Choice
+                  </Badge>
+                )}
               </div>
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-2">
@@ -188,12 +193,6 @@ export default function TourPackages() {
                     </Button>
                   </div>
                 </div>
-
-                {pkg.isPopular && (
-                  <Badge className="mt-2 bg-red-100 text-red-800">
-                    🔥 Popular Choice
-                  </Badge>
-                )}
               </CardContent>
             </Card>
           ))}
