@@ -92,9 +92,16 @@ export default function CabBooking() {
                   <p className="text-sm text-gray-600 flex items-center">
                     <Luggage className="mr-2 h-4 w-4" />{cab.luggage} Bags
                   </p>
-                  <p className="text-sm text-gray-600 flex items-center">
-                    <Star className="mr-2 h-4 w-4" />{cab.features[0]}
-                  </p>
+                  <div className="text-sm text-gray-600">
+                    <div className="flex items-center mb-1">
+                      <Star className="mr-2 h-4 w-4" />Features:
+                    </div>
+                    <div className="ml-6 space-y-1">
+                      {cab.features.map((feature, index) => (
+                        <div key={index} className="text-xs text-gray-500">• {feature}</div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
                 
                 <div className="text-center">
