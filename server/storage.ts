@@ -434,7 +434,8 @@ export class MemStorage implements IStorage {
       {
         name: "Sedan",
         type: "sedan",
-        dailyRate: 3500,
+        dailyRateMin: 3500,
+        dailyRateMax: 4500,
         passengers: 4,
         luggage: "2",
         features: ["AC", "GPS", "Music System"],
@@ -444,7 +445,8 @@ export class MemStorage implements IStorage {
       {
         name: "SUV",
         type: "suv",
-        dailyRate: 5500,
+        dailyRateMin: 5500,
+        dailyRateMax: 6500,
         passengers: 7,
         luggage: "4",
         features: ["AC", "GPS", "Music System", "4WD"],
@@ -454,7 +456,8 @@ export class MemStorage implements IStorage {
       {
         name: "Tempo Traveller",
         type: "van",
-        dailyRate: 8500,
+        dailyRateMin: 8500,
+        dailyRateMax: 9500,
         passengers: 12,
         luggage: "8",
         features: ["AC", "GPS", "Music System", "Push Back Seats"],

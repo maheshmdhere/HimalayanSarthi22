@@ -18,9 +18,8 @@ export default function CabBooking() {
   const getCardColor = (type: string) => {
     switch (type) {
       case 'sedan': return 'from-blue-50 to-blue-100 border-blue-200';
-      case 'ertiga': return 'from-green-50 to-green-100 border-green-200';
-      case 'crysta': return 'from-purple-50 to-purple-100 border-purple-200';
-      case 'highcross': return 'from-amber-50 to-amber-100 border-amber-200';
+      case 'suv': return 'from-green-50 to-green-100 border-green-200';
+      case 'van': return 'from-purple-50 to-purple-100 border-purple-200';
       default: return 'from-gray-50 to-gray-100 border-gray-200';
     }
   };
@@ -28,9 +27,8 @@ export default function CabBooking() {
   const getButtonColor = (type: string) => {
     switch (type) {
       case 'sedan': return 'bg-blue-600 hover:bg-blue-700';
-      case 'ertiga': return 'bg-green-600 hover:bg-green-700';
-      case 'crysta': return 'bg-purple-600 hover:bg-purple-700';
-      case 'highcross': return 'bg-amber-600 hover:bg-amber-700';
+      case 'suv': return 'bg-green-600 hover:bg-green-700';
+      case 'van': return 'bg-purple-600 hover:bg-purple-700';
       default: return 'bg-gray-600 hover:bg-gray-700';
     }
   };
@@ -107,10 +105,10 @@ export default function CabBooking() {
                 <div className="text-center">
                   <div className="text-2xl font-bold mb-2" style={{ 
                     color: cab.type === 'sedan' ? '#2563eb' : 
-                           cab.type === 'ertiga' ? '#16a34a' :
-                           cab.type === 'crysta' ? '#9333ea' : '#d97706'
+                           cab.type === 'suv' ? '#16a34a' :
+                           cab.type === 'van' ? '#9333ea' : '#d97706'
                   }}>
-                    ₹{cab.dailyRate.toLocaleString()}
+                    ₹{cab.dailyRateMin.toLocaleString()} - ₹{cab.dailyRateMax.toLocaleString()}
                   </div>
                   <p className="text-sm text-gray-500 mb-4">per day</p>
                   

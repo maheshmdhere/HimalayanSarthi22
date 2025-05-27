@@ -30,13 +30,15 @@ export const tourPackages = pgTable("tour_packages", {
 export const cabServices = pgTable("cab_services", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
-  type: text("type").notNull(), // sedan, ertiga, crysta, highcross
-  dailyRate: integer("daily_rate").notNull(),
+  type: text("type").notNull(),
+  dailyRateMin: integer("daily_rate_min").notNull(),
+  dailyRateMax: integer("daily_rate_max").notNull(),
   passengers: integer("passengers").notNull(),
   luggage: text("luggage").notNull(),
   features: text("features").array().notNull(),
   imageUrl: text("image_url").notNull(),
   description: text("description").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
 export const inquiries = pgTable("inquiries", {
@@ -60,8 +62,16 @@ export const insertTourPackageSchema = createInsertSchema(tourPackages).omit({
   createdAt: true,
 });
 
-export const insertCabServiceSchema = createInsertSchema(cabServices).omit({
-  id: true,
+export const insertCabServiceSchema = createInsertSchema(cabServices, {
+  name: z.string().min(1),
+  type: z.string().min(1),
+  dailyRateMin: z.number().positive(),
+  dailyRateMax: z.number().positive(),
+  passengers: z.number().positive(),
+  luggage: z.string().min(1),
+  features: z.array(z.string()),
+  description: z.string().min(1),
+  imageUrl: z.string().url(),
 });
 
 export const insertInquirySchema = createInsertSchema(inquiries).omit({
