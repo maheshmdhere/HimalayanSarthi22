@@ -19,7 +19,7 @@ export default function Home() {
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">Explore the most beautiful regions of Northern India with our carefully curated travel experiences</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 {
                   name: "Himachal Pradesh",
@@ -67,7 +67,7 @@ export default function Home() {
                     <img 
                       src={destination.image} 
                       alt={`${destination.name} mountains`} 
-                      className="w-full h-64 object-cover transition-transform duration-300"
+                      className="w-full h-60 object-cover transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent">
                       <div className="absolute bottom-4 left-4 text-white">
