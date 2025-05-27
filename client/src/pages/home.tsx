@@ -1,12 +1,29 @@
+import { useState, useEffect } from "react";
+import { MessageCircle, ArrowUp, Users, Shield, Headphones, Tag } from "lucide-react";
 import Header from "@/components/header";
 import Hero from "@/components/hero";
 import TourPackages from "@/components/tour-packages";
 import CabBooking from "@/components/cab-booking";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
-import { MessageCircle, ArrowUp, Users, Shield, Headphones, Tag } from "lucide-react";
 
 export default function Home() {
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrolled = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+      const scrollPercentage = (scrolled / (documentHeight - windowHeight)) * 100;
+
+      setShowBackToTop(scrollPercentage > 30);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
@@ -87,7 +104,7 @@ export default function Home() {
 
         <TourPackages />
         <CabBooking />
-        
+
         {/* Why Choose Us Section */}
         <section className="py-16 bg-hero-gradient text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -185,7 +202,7 @@ export default function Home() {
         <ContactSection />
       </main>
       <Footer />
-      
+
       {/* Floating WhatsApp Button - Left Side */}
       <div className="fixed bottom-6 left-6 z-50">
         <a 
@@ -200,7 +217,7 @@ export default function Home() {
       </div>
 
       {/* Floating Back to Top Button - Right Side */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className={`fixed bottom-6 right-6 z-50 ${showBackToTop ? 'opacity-100' : 'opacity-0 pointer-events-none'} transition-opacity duration-300`}>
         <button 
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="bg-primary hover:bg-primary/90 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group"
