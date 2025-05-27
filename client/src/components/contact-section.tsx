@@ -100,7 +100,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <p className="font-semibold text-gray-900">Location</p>
-                    <p className="text-gray-600">Chandigarh, Punjab, India</p>
+                    <p className="text-gray-600">Chandigarh, India</p>
                   </div>
                 </div>
 
@@ -111,10 +111,16 @@ export default function ContactSection() {
                   <div>
                     <p className="font-semibold text-gray-900">Email</p>
                     <a 
-                      href="mailto:support@himalayansarthi.in" 
+                      href="mailto:sharmaaney7@gmail.com" 
                       className="text-green-600 hover:text-green-700 transition-colors"
                     >
-                      support@himalayansarthi.in
+                      sharmaaney7@gmail.com
+                    </a>
+                    <a 
+                      href="mailto:himalayansaarthi@gmail.com" 
+                      className="text-green-600 hover:text-green-700 transition-colors block"
+                    >
+                      himalayansaarthi@gmail.com
                     </a>
                   </div>
                 </div>
@@ -124,7 +130,7 @@ export default function ContactSection() {
                     <MessageCircle className="text-green-600 h-6 w-6" />
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900">WhatsApp</p>
+                    <p className="font-semibold text-gray-900">Call & WhatsApp</p>
                     <a 
                       href="https://wa.me/918872044136" 
                       className="text-green-600 hover:text-green-700 transition-colors"
@@ -142,7 +148,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <p className="font-semibold text-gray-900">Business Hours</p>
-                    <p className="text-gray-600">Mon - Sat: 9:00 AM - 8:00 PM</p>
+                    <p className="text-gray-600">Mon - Sun: 9:00 AM - 8:00 PM</p>
                   </div>
                 </div>
               </div>

@@ -90,7 +90,7 @@ export default function CabBooking() {
                     <Users className="mr-2 h-4 w-4" />{cab.passengers} Passengers
                   </p>
                   <p className="text-sm text-gray-600 flex items-center">
-                    <Luggage className="mr-2 h-4 w-4" />{cab.luggage}
+                    <Luggage className="mr-2 h-4 w-4" />{cab.luggage} Bags
                   </p>
                   <p className="text-sm text-gray-600 flex items-center">
                     <Star className="mr-2 h-4 w-4" />{cab.features[0]}

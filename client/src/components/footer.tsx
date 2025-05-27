@@ -133,10 +133,17 @@ export default function Footer() {
             <div>
               <h4 className="font-semibold text-white mb-2">Contact Info</h4>
               <p>
-                📧 support@himalayansarthi.in<br />
-                📱 +91 88720 44136<br />
+                📧 sharmaaney7@gmail.com<br />
+                📱 <a 
+                  href="https://wa.me/918872044136" 
+                  className="text-green-600 hover:text-green-700 transition-colors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  +91 88720 44136
+                </a><br />
                 📍 Chandigarh, Punjab, India<br />
-                🕒 Mon-Sat: 9 AM - 8 PM
+                🕒 Mon-Sun: 9 AM - 8 PM
               </p>
             </div>
           </div>
