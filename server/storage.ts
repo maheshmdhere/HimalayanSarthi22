@@ -350,7 +350,7 @@ export class MemStorage implements IStorage {
         luggage: "2",
         features: ["AC", "GPS", "Music System"],
         description: "Comfortable sedan for city tours and short trips",
-        imageUrl: "https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+        imageUrl: "../../media/sedan.webp"
       },
       {
         name: "SUV",
@@ -360,7 +360,7 @@ export class MemStorage implements IStorage {
         luggage: "4",
         features: ["AC", "GPS", "Music System", "4WD"],
         description: "Spacious SUV perfect for family trips and hill stations",
-        imageUrl: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+        imageUrl: "../../media/innova.webp"
       },
       {
         name: "Tempo Traveller",
@@ -370,7 +370,7 @@ export class MemStorage implements IStorage {
         luggage: "8",
         features: ["AC", "GPS", "Music System", "Push Back Seats"],
         description: "Large vehicle for group travel and tour packages",
-        imageUrl: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+        imageUrl: "../../media/tempo.webp"
       }
     ];
 
