@@ -47,6 +47,7 @@ export default function Footer() {
               Creating unforgettable journeys since 2008.
             </p>
             <div className="flex space-x-4 mb-6">
+              
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
@@ -59,21 +60,23 @@ export default function Footer() {
                   <span>{social.icon}</span>
                 </a>
               ))}
-            </div>
-            
-            {/* Payment QR Code */}
-            <div className="max-w-xs">
-              <h4 className="text-white font-semibold mb-3">Quick Payment</h4>
-              <div className="bg-white p-3 rounded-lg inline-block">
-                <img 
-                  src="/media/qr.jpg" 
-                  alt="Payment QR Code - UPI ID: sharmaaney7-2@oksbi" 
-                  className="w-32 h-32 object-contain"
-                />
               </div>
-              <p className="text-gray-400 text-sm mt-2">
-                UPI ID: sharmaaney7-2@oksbi
-              </p>
+
+                {/* Payment QR Code */}
+                <div className="max-w-xs">
+                  <h4 className="text-white font-semibold mb-3">Quick Payment</h4>
+                  <div className="bg-white p-3 rounded-lg inline-block">
+                    <img 
+                      src="/media/qrcode.webp" 
+                      alt="Payment QR Code - UPI ID: sharmaaney7-2@oksbi" 
+                      className="w-32 h-32 object-contain"
+                    />
+                  </div>
+                  <p className="text-gray-400 text-sm mt-2">
+                    Himalayan Sarthi<br />
+                    UPI ID: sharmaaney7-2@oksbi
+                  </p>
+                  
             </div>
           </div>
 
@@ -157,7 +160,7 @@ export default function Footer() {
                 >
                   +91 88720 44136
                 </a><br />
-                📍 Chandigarh, Punjab, India<br />
+                📍 Chandigarh, India<br />
                 🕒 Mon-Sun: 9 AM - 8 PM
               </p>
             </div>
