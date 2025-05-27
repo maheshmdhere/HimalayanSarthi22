@@ -149,8 +149,8 @@ export default function TourPackages() {
                   className="w-full h-48 object-cover"
                 />
                 {pkg.isPopular && (
-                  <Badge className="absolute top-2 right-2 bg-red-100 text-red-800 shadow-md">
-                    🔥 Popular Choice
+                  <Badge className="absolute top-2 right-2 bg-yellow-400 text-black-800 shadow-md">
+                    Popular Choice
                   </Badge>
                 )}
               </div>
