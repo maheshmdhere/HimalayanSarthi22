@@ -41,25 +41,25 @@ export default function Home() {
               {[
                 {
                   name: "Himachal Pradesh",
-                  packages: "8 Tour Packages",
+                  packages: "6 Tour Packages",
                   image: "/media/himachal.jpg",
                   category: "himachal"
                 },
                 {
                   name: "Kashmir",
-                  packages: "7 Tour Packages",
+                  packages: "2 Tour Packages",
                   image: "media/kashmir.jpeg",
                   category: "kashmir"
                 },
                 {
                   name: "Uttarakhand",
-                  packages: "8 Tour Packages",
+                  packages: "3 Tour Packages",
                   image: "media/uttarakhand.jpg",
                   category: "uttarakhand"
                 },
                 {
                   name: "Religious Tours",
-                  packages: "7 Tour Packages",
+                  packages: "4 Tour Packages",
                   image: "media/shimla amritsar.jpg",
                   category: "religious"
                 }
