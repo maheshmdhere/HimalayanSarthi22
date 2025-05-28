@@ -17,74 +17,63 @@ interface Review {
 const reviews: Review[] = [
   {
     id: 1,
-    name: "Pankaj Poddar",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=face",
+    name: "Debarpita Bhattacharya",
+    avatar: "/media/deb.png",
     reviewCount: "11 reviews",
     rating: 5,
-    timeAgo: "a year ago",
-    review: "Excellent service. Highly recommended for family vacation with Himalayan Sarthi. Trust worthy. Me and my family were very happy with their service and will plan trip with them. Enjoyed s lot. Aney Sharma Ji was very supportive and excellent human being."
+    timeAgo: "3 years ago",
+    review: "Sharmaji has been very patient and considering with our requirements. Rishu, who took us on the trip, is excellent. Very soft spoken, humble, sweet and care-free. We faced no problem during the trip rather because of Himalayan Sarthi we had a very smooth and relaxing trip. I would definitely recommend Himalyan Sarthi to those who are willing to visit Himachal with absolutely no worries, tension or problems.Thank you Sharmaji and Rishu for such wonderful experience! Thanks a lot!!"
   },
   {
     id: 2,
-    name: "Debarpita Bhattacharya",
-    avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=64&h=64&fit=crop&crop=face",
+    name: "Vishal Patel",
+    avatar: "/media/vishal.png",
     reviewCount: "32 reviews",
     photoCount: "252 photos",
     rating: 5,
-    timeAgo: "2 years ago",
-    review: "Sharmaji has been very patient and considering with our requirements. Rishu, who took us on the trip, is excellent. Very soft spoken, humble, sweet and care-free. We faced no problem during the trip rather because of Himalayan Sarthi we had a very smooth and relaxing trip."
+    timeAgo: "3 years ago",
+    review: "We had planned our offbeat Himachal trip during the Dussehra week of 2022. We had shared our itinerary with Mr Aney Sharma (Himalayan Sarathi). He stuck to his word during our frequent interactions  before the journey and delivered the same. Rishu was the driver who was allocated to us for the trip. Rishu welcomed us at the Chandigarh station. He is driver cum guide, always smiling and tried as much as possible to accommodate our requests. He made sure that he didn't disappoint us. We hired an Innova, which was in very good condition. I would highly recommend Himalayan Sarathi for safe travel trips."
   },
   {
     id: 3,
-    name: "Vishal Patel",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=face",
+    name: "Pankaj Poddar",
+    avatar: "/media/pankaj.png",
     reviewCount: "15 reviews",
     photoCount: "43 photos",
     rating: 5,
-    timeAgo: "2 years ago",
-    review: "We had planned our offbeat Himachal trip during the Dussehra week of 2022. We had shared our itinerary with Mr Aney Sharma (Himalayan Sarathi). He stuck to his word during our frequent interactions before the journey and delivered the same."
+    timeAgo: "a year ago",
+    review: "Excellent service. Highly recommended for family vacation with Himalayan Sarthi. Trust worthy. Me and my family was very happy with their service. Again will plan trip with them. Enjoyed s lot. Aney Sharma Ji was very supportive and excellent human being."
   },
   {
     id: 4,
     name: "Ansar pathan",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=64&h=64&fit=crop&crop=face",
+    avatar: "/media/ansar.png",
     reviewCount: "209 reviews",
     photoCount: "51 photos",
     rating: 5,
     timeAgo: "a year ago",
-    review: "It's a good tour to Shimla Manali with Mr Sharma he is very good nature person in 6 days trip he covered all places of Shimla Manali his driving skill are good and very happy with service offered by Himalayan Sarthi Tour & Travels"
+    review: "It's a good tour to Shimla Manali with Mr Sharma he is very good nature person in 6 days trip he covered all places of Shimla Manali his driving skill are good and very happy with service offered by Himalayan Sarthi Tour & TravelsLooking for more trip in futureAll the best Mr Sharma"
   },
   {
     id: 5,
-    name: "Dharmendra Joshi",
-    avatar: "https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?w=64&h=64&fit=crop&crop=face",
+    name: "Alpana Chauhan",
+    avatar: "/media/alpana.png",
     reviewCount: "5 reviews",
     photoCount: "5 photos",
     rating: 5,
-    timeAgo: "4 years ago",
-    review: "We really enjoyed visiting Himachal pradesh with Himalayan sarthi tours & travels. It was very memorable experience because of them. Driving was very safe and also gave us enough time to explore."
+    timeAgo: "a year ago",
+    review: "I have travelled with a Himalayan tour. My short tour was very fantastic.. It had a very great experience over....safe too.."
   },
   {
     id: 6,
-    name: "Satish Kumar Koundal",
-    avatar: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=64&h=64&fit=crop&crop=face",
+    name: "Udit Bhatt",
+    avatar: "/media/udit.png",
     reviewCount: "6 reviews",
     photoCount: "2 photos",
     rating: 5,
-    timeAgo: "3 days ago",
-    review: "Mr.Aney ,the kind of person is rarely meet with so much of Gentleness and soft spoken.Our associations with Ajay ji was wonderful.",
-    isNew: true
-  },
-  {
-    id: 7,
-    name: "Alpana Chauhan",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&h=64&fit=crop&crop=face",
-    reviewCount: "4 reviews",
-    photoCount: "1 photo",
-    rating: 5,
     timeAgo: "a year ago",
-    review: "I have travelled with a Himalayan tour. My short tour was very fantastic.. It had a very great experience over...safe too.."
-  }
+    review: "Excellent experience with anay sir",
+  },
 ];
 
 export default function CustomerReviews() {
