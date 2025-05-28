@@ -183,9 +183,11 @@ export default function CustomerReviews() {
                     </div>
 
                     {/* Review Text */}
-                    <p className="text-gray-700 leading-relaxed">
-                      {review.review}
-                    </p>
+                    <div className="h-32 overflow-y-auto">
+                      <p className="text-gray-700 leading-relaxed">
+                        {review.review}
+                      </p>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
