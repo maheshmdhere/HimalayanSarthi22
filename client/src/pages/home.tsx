@@ -149,56 +149,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Testimonials Section */}
-        <section className="py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12 animate-fade-in">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What Our Travelers Say</h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">Real experiences from our valued customers across the beautiful mountains of Northern India</p>
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                {
-                  name: "Rajesh Sharma",
-                  tour: "Kashmir Valley Tour",
-                  rating: 5,
-                  review: "Absolutely wonderful experience! The Kashmir package was perfectly organized. Our driver was professional and the itinerary was well-planned. Highly recommend!"
-                },
-                {
-                  name: "Priya Gupta",
-                  tour: "Shimla Manali Package",
-                  rating: 5,
-                  review: "Family trip to Himachal was amazing! Kids loved Manali and Solang Valley. The cab service was excellent and very comfortable for long journeys."
-                },
-                {
-                  name: "Anil Kumar",
-                  tour: "Religious Tour Package",
-                  rating: 5,
-                  review: "The Char Dham yatra was spiritually fulfilling. Himalayan Sarthi took care of every detail. Professional service and fair pricing. Will book again!"
-                }
-              ].map((testimonial, index) => (
-                <div key={index} className="bg-gray-50 rounded-2xl p-6 card-hover animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
-                  <div className="flex text-yellow-400 mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <span key={i} className="text-lg">⭐</span>
-                    ))}
-                  </div>
-                  <p className="text-gray-700 mb-4">"{testimonial.review}"</p>
-                  <div className="flex items-center">
-                    <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-3">
-                      <span className="text-primary font-semibold">{testimonial.name.split(' ').map(n => n[0]).join('')}</span>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-gray-900">{testimonial.name}</p>
-                      <p className="text-sm text-gray-500">{testimonial.tour}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         <CustomerReviews />
 

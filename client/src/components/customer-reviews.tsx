@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Star } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -31,7 +32,7 @@ const reviews: Review[] = [
     photoCount: "252 photos",
     rating: 5,
     timeAgo: "2 years ago",
-    review: "Sharmaji has been very patient and considering with our requirements. Rishu, who took us on the trip, is excellent. Very soft spoken, humble, sweet and care-free. We faced no problem during the trip rather because of Himalayan Sarthi we had a very smooth and relaxing trip. I would definitely recommend Himalyan Sarthi to those who are willing to visit Himachal with absolutely no worries, no tension and no problems.\n\nThank you Sharmaji and Rishu for such wonderful experience! Thanks a lot!!"
+    review: "Sharmaji has been very patient and considering with our requirements. Rishu, who took us on the trip, is excellent. Very soft spoken, humble, sweet and care-free. We faced no problem during the trip rather because of Himalayan Sarthi we had a very smooth and relaxing trip."
   },
   {
     id: 3,
@@ -41,7 +42,7 @@ const reviews: Review[] = [
     photoCount: "43 photos",
     rating: 5,
     timeAgo: "2 years ago",
-    review: "We had planned our offbeat Himachal trip during the Dussehra week of 2022. We had shared our itinerary with Mr Aney Sharma (Himalayan Sarathi). He stuck to his word during our frequent interactions before the journey and delivered the same. Rishu was the driver who was allocated to us for the trip. Rishu welcomed us at the Chandigarh station. He is driver cum guide, always smiling and tried his best as possible to accommodate our requests. He made sure that he didn't disappoint us. We hired an Innova, which was in very good condition. I would highly recommend Himalayan Sarathi for such trips."
+    review: "We had planned our offbeat Himachal trip during the Dussehra week of 2022. We had shared our itinerary with Mr Aney Sharma (Himalayan Sarathi). He stuck to his word during our frequent interactions before the journey and delivered the same."
   },
   {
     id: 4,
@@ -51,7 +52,7 @@ const reviews: Review[] = [
     photoCount: "51 photos",
     rating: 5,
     timeAgo: "a year ago",
-    review: "It's a good tour to Shimla Manali with Mr Sharma he is very good nature person in 6 days trip he covered all places of Shimla Manali his driving skill are good and very happy with service offered by Himalayan Sarthi Tour & Travels\n\nLooking for more trip in future\nAll the best Mr Sharma"
+    review: "It's a good tour to Shimla Manali with Mr Sharma he is very good nature person in 6 days trip he covered all places of Shimla Manali his driving skill are good and very happy with service offered by Himalayan Sarthi Tour & Travels"
   },
   {
     id: 5,
@@ -61,7 +62,7 @@ const reviews: Review[] = [
     photoCount: "5 photos",
     rating: 5,
     timeAgo: "4 years ago",
-    review: "We really enjoyed visiting Himachal pradesh with Himalayan sarthi tours & travels. It was very memorable experience because of them. Driving was very safe and also gave us enough time to explore. I also provided information regarding places. Tour prices were also affordable and service was beyond expectations. Sharmaji's nature is very kind and Highly recommended tours and travels."
+    review: "We really enjoyed visiting Himachal pradesh with Himalayan sarthi tours & travels. It was very memorable experience because of them. Driving was very safe and also gave us enough time to explore."
   },
   {
     id: 6,
@@ -87,91 +88,119 @@ const reviews: Review[] = [
 ];
 
 export default function CustomerReviews() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % reviews.length);
+    }, 4000); // Change review every 4 seconds
+
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section className="py-16 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl font-bold text-gray-900 mb-8">
             What Our Customers Say
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Discover why thousands of travelers trust Himalayan Sarthi for their mountain adventures
-          </p>
-        </div>
-
-        <div className="overflow-x-auto">
-          <div className="flex space-x-6 pb-4" style={{ width: 'max-content' }}>
-            {reviews.map((review) => (
-              <Card key={review.id} className="w-80 flex-shrink-0 shadow-lg hover:shadow-xl transition-shadow duration-300">
-                <CardContent className="p-6">
-                  {/* Header */}
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center">
-                      <img
-                        src={review.avatar}
-                        alt={review.name}
-                        className="w-10 h-10 rounded-full object-cover mr-3"
-                      />
-                      <div>
-                        <h3 className="font-semibold text-gray-900 text-sm">
-                          {review.name}
-                        </h3>
-                        <p className="text-xs text-gray-500">
-                          {review.reviewCount}
-                          {review.photoCount && ` • ${review.photoCount}`}
-                        </p>
-                      </div>
-                    </div>
-                    <button className="text-gray-400 hover:text-gray-600">
-                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
-                      </svg>
-                    </button>
-                  </div>
-
-                  {/* Rating and Time */}
-                  <div className="flex items-center mb-3">
-                    <div className="flex items-center mr-2">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className="w-4 h-4 text-yellow-400 fill-current"
-                        />
-                      ))}
-                    </div>
-                    <span className="text-sm text-gray-500 mr-2">{review.timeAgo}</span>
-                    {review.isNew && (
-                      <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded font-medium">
-                        NEW
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Review Text */}
-                  <p className="text-gray-700 text-sm leading-relaxed">
-                    {review.review}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
+          
+          {/* Google-style Rating Widget */}
+          <div className="inline-block bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">
+              Himalayan Sarthi Tours & Travels
+            </h3>
+            <div className="flex items-center justify-center mb-2">
+              <span className="text-2xl font-bold text-gray-900 mr-2">4.8</span>
+              <div className="flex items-center">
+                {[...Array(4)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className="w-5 h-5 text-yellow-400 fill-current"
+                  />
+                ))}
+                <Star className="w-5 h-5 text-yellow-400 fill-current opacity-50" />
+              </div>
+            </div>
+            <p className="text-sm text-gray-600 mb-4">
+              powered by <span className="text-blue-600 font-medium">Google</span>
+            </p>
+            <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md text-sm font-medium transition-colors">
+              review us on G
+            </button>
           </div>
         </div>
 
-        {/* Overall Rating */}
-        <div className="text-center mt-8">
-          <div className="inline-flex items-center bg-white rounded-lg px-6 py-3 shadow-md">
-            <div className="flex items-center mr-4">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className="w-5 h-5 text-yellow-400 fill-current"
-                />
-              ))}
-            </div>
-            <div className="text-left">
-              <div className="font-bold text-lg text-gray-900">5.0</div>
-              <div className="text-sm text-gray-600">Based on Google reviews</div>
-            </div>
+        {/* Auto-playing Review Cards */}
+        <div className="relative overflow-hidden">
+          <div 
+            className="flex transition-transform duration-500 ease-in-out"
+            style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+          >
+            {reviews.map((review) => (
+              <div key={review.id} className="w-full flex-shrink-0 px-4">
+                <Card className="max-w-2xl mx-auto shadow-lg">
+                  <CardContent className="p-6">
+                    {/* Header */}
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center">
+                        <img
+                          src={review.avatar}
+                          alt={review.name}
+                          className="w-12 h-12 rounded-full object-cover mr-4"
+                        />
+                        <div>
+                          <h3 className="font-semibold text-gray-900">
+                            {review.name}
+                          </h3>
+                          <p className="text-sm text-gray-500">
+                            {review.reviewCount}
+                            {review.photoCount && ` • ${review.photoCount}`}
+                          </p>
+                        </div>
+                      </div>
+                      {review.isNew && (
+                        <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded font-medium">
+                          NEW
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Rating and Time */}
+                    <div className="flex items-center mb-4">
+                      <div className="flex items-center mr-3">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            className="w-4 h-4 text-yellow-400 fill-current"
+                          />
+                        ))}
+                      </div>
+                      <span className="text-sm text-gray-500">{review.timeAgo}</span>
+                    </div>
+
+                    {/* Review Text */}
+                    <p className="text-gray-700 leading-relaxed">
+                      {review.review}
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+            ))}
+          </div>
+          
+          {/* Dots Indicator */}
+          <div className="flex justify-center mt-6 space-x-2">
+            {reviews.map((_, index) => (
+              <button
+                key={index}
+                className={`w-2 h-2 rounded-full transition-colors ${
+                  index === currentIndex ? 'bg-blue-600' : 'bg-gray-300'
+                }`}
+                onClick={() => setCurrentIndex(index)}
+              />
+            ))}
           </div>
         </div>
       </div>
