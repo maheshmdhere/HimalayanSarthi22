@@ -3,6 +3,7 @@ import { MessageCircle, ArrowUp, Users, Shield, Headphones, Tag } from "lucide-r
 import Header from "@/components/header";
 import Hero from "@/components/hero";
 import TourPackages from "@/components/tour-packages";
+import CustomerReviews from "@/components/customer-reviews";
 import CabBooking from "@/components/cab-booking";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
@@ -198,6 +199,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <CustomerReviews />
 
         <ContactSection />
       </main>
