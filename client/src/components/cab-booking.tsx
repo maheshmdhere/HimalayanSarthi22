@@ -65,7 +65,7 @@ export default function CabBooking() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {cabServices.map((cab, index) => (
             <Card 
               key={cab.id} 
