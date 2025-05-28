@@ -124,10 +124,18 @@ export default function CustomerReviews() {
               </div>
             </div>
             <p className="text-sm text-gray-600 mb-4">
-              powered by <span className="text-blue-600 font-medium">Google</span>
+              powered by{" "}
+              <span className="font-medium">
+                <span style={{ color: "#6186ec" }}>G</span>
+                <span style={{ color: "#cd523f" }}>o</span>
+                <span style={{ color: "#eabe43" }}>o</span>
+                <span style={{ color: "#6186ec" }}>g</span>
+                <span style={{ color: "#63a45d" }}>l</span>
+                <span style={{ color: "#cd523f" }}>e</span>
+              </span>
             </p>
             <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md text-sm font-medium transition-colors">
-              review us on G
+              Review us on Google
             </button>
           </div>
         </div>
