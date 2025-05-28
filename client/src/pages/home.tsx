@@ -74,27 +74,23 @@ export default function Home() {
                       packagesSection.scrollIntoView({ behavior: "smooth" });
                       // Trigger category filter
                       setTimeout(() => {
-                        window.dispatchEvent(new CustomEvent("filter-packages", {
-                          detail: { category: destination.category }
+                        window.dispatchEvent(new CustomEvent("filter-packages", { 
+                          detail: { category: destination.category } 
                         }));
                       }, 500);
                     }
                   }}
                 >
-                  <div className="relative overflow-hidden rounded-2xl shadow-lg image-hover-zoom">
+                  <div className="relative overflow-hidden rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 transform group-hover:scale-105 aspect-square">
                     <img 
                       src={destination.image} 
-                      alt={`${destination.name} mountains`} 
-                      className="w-full h-60 object-cover transition-transform duration-300"
+                      alt={destination.name}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent">
-                      <div className="absolute bottom-4 left-4 text-white">
-                        <h3 className="text-xl font-bold mb-1">{destination.name}</h3>
-                        <p className="text-sm opacity-90">{destination.packages}</p>
-                      </div>
-                      <div className="absolute top-4 right-4 bg-white/20 rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <span className="text-white text-sm">→</span>
-                      </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                      <h3 className="text-lg font-bold mb-1">{destination.name}</h3>
+                      <p className="text-sm opacity-90">{destination.packages}</p>
                     </div>
                   </div>
                 </div>
