@@ -134,9 +134,14 @@ export default function CustomerReviews() {
                 <span style={{ color: "#cd523f" }}>e</span>
               </span>
             </p>
-            <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md text-sm font-medium transition-colors">
+            <a 
+              href="https://search.google.com/local/writereview?placeid=ChIJ4wIyREe_DzkRK-LLCjKVyVk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md text-sm font-medium transition-colors"
+            >
               Review us on Google
-            </button>
+            </a>
           </div>
         </div>
 
