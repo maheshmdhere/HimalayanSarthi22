@@ -42,7 +42,7 @@ export default function Home() {
                 {
                   name: "Himachal Pradesh",
                   packages: "8 Tour Packages",
-                  image: "/media/manali.jpg",
+                  image: "/media/himachal.jpg",
                   category: "himachal"
                 },
                 {
