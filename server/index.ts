@@ -10,6 +10,9 @@ app.use((req, res, next) => {
   const protocol = req.get('x-forwarded-proto') || req.protocol;
   const canonicalDomain = 'himalayansarthi.in';
   
+  // Debug logging
+  console.log(`[REDIRECT DEBUG] Host: ${host}, Protocol: ${protocol}, URL: ${req.url}`);
+  
   // Skip redirects for localhost/development
   if (host?.includes('localhost') || host?.includes('127.0.0.1')) {
     return next();
@@ -22,24 +25,24 @@ app.use((req, res, next) => {
   if (host?.includes('replit.app')) {
     shouldRedirect = true;
     redirectUrl = `https://${canonicalDomain}${req.url}`;
+    console.log(`[REDIRECT] Replit.app to main domain: ${redirectUrl}`);
   }
   // Remove www prefix and force HTTPS
   else if (host?.startsWith('www.')) {
     shouldRedirect = true;
-    redirectUrl = `https://${host.substring(4)}${req.url}`;
+    const cleanHost = host.substring(4);
+    redirectUrl = `https://${cleanHost}${req.url}`;
+    console.log(`[REDIRECT] WWW removal: ${redirectUrl}`);
   }
   // Force HTTPS for main domain
   else if (protocol !== 'https' && host === canonicalDomain) {
     shouldRedirect = true;
     redirectUrl = `https://${canonicalDomain}${req.url}`;
-  }
-  // Redirect www version with HTTP to main domain
-  else if (protocol !== 'https' && host?.startsWith('www.')) {
-    shouldRedirect = true;
-    redirectUrl = `https://${canonicalDomain}${req.url}`;
+    console.log(`[REDIRECT] HTTP to HTTPS: ${redirectUrl}`);
   }
   
   if (shouldRedirect) {
+    console.log(`[REDIRECT] Redirecting to: ${redirectUrl}`);
     return res.redirect(301, redirectUrl);
   }
   
