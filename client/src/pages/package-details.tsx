@@ -239,7 +239,8 @@ export default function PackageDetails() {
                       Get instant responses to your queries from our travel experts.
                     </p>
                     <p className="text-sm text-blue-600">
-                      📧 support@himalayansarthi.in<br />
+                      📧 sharmaaney7@gmail.com<br />
+                      📞 +91 88720 44136<br />
                       📍 Based in Chandigarh
                     </p>
                   </div>

@@ -7,7 +7,7 @@ export default function Footer() {
   const quickLinks = [
     { name: "Tour Packages", href: "/#packages" },
     { name: "Cab Booking", href: "/#cab-booking" },
-    { name: "About Us", href: "/#about" },
+    { name: "About Us", href: "/about" },
     { name: "Contact", href: "/#contact" },
     { name: "Terms & Conditions", href: "#" },
     { name: "Privacy Policy", href: "#" },
