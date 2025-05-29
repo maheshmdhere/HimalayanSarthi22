@@ -3,6 +3,40 @@ import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
+
+// Redirect middleware - handle all redirects to canonical HTTPS version
+app.use((req, res, next) => {
+  const host = req.get('host');
+  const protocol = req.get('x-forwarded-proto') || req.protocol;
+  
+  // Skip redirects for localhost/development
+  if (host?.includes('localhost') || host?.includes('127.0.0.1')) {
+    return next();
+  }
+  
+  let shouldRedirect = false;
+  let redirectUrl = '';
+  
+  // Force HTTPS
+  if (protocol !== 'https') {
+    shouldRedirect = true;
+  }
+  
+  // Remove www prefix
+  if (host?.startsWith('www.')) {
+    shouldRedirect = true;
+    redirectUrl = `https://${host.substring(4)}${req.url}`;
+  } else if (protocol !== 'https' && host) {
+    redirectUrl = `https://${host}${req.url}`;
+  }
+  
+  if (shouldRedirect) {
+    return res.redirect(301, redirectUrl);
+  }
+  
+  next();
+});
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
