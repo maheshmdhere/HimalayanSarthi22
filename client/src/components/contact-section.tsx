@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { MapPin, Mail, MessageCircle, Clock } from "lucide-react";
+import { generateWhatsAppUrl, COMPANY_INFO } from "@/lib/data";
 import type { InsertInquiry } from "@shared/schema";
 
 export default function ContactSection() {
@@ -29,9 +30,29 @@ export default function ContactSection() {
       return await apiRequest("POST", "/api/inquiries", data);
     },
     onSuccess: () => {
+      // Create WhatsApp message with inquiry details
+      const whatsappMessage = `🔔 NEW INQUIRY - Himalayan Sarthi
+
+👤 Customer Details:
+Name: ${formData.firstName} ${formData.lastName}
+📧 Email: ${formData.email}
+📱 Phone: ${formData.phone}
+🏔️ Interested Destination: ${formData.destination || "Not specified"}
+
+💬 Message:
+${formData.message || "No additional message"}
+
+📅 Inquiry Time: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
+
+Please follow up with this customer soon!`;
+
+      // Open WhatsApp with the inquiry details
+      const whatsappUrl = generateWhatsAppUrl(whatsappMessage, COMPANY_INFO.whatsapp);
+      window.open(whatsappUrl, '_blank');
+
       toast({
         title: "Inquiry Sent Successfully!",
-        description: "We'll get back to you within 24 hours.",
+        description: "WhatsApp opened with customer details. We'll also get back to you within 24 hours.",
       });
       setFormData({
         firstName: "",
