@@ -69,7 +69,7 @@ export class MemStorage implements IStorage {
         imageUrl: "../../media/ayodhya.jpg",
         destinations: ["Mathura", "Vrindavan", "Ayodhya"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-        exclusions: ["AC will be turned off in hill areas", "Personal Expenses"],
+        exclusions: ["Personal Expenses"],
         itinerary: [
           "Day 1: Pickup from Chandigarh and proceed to Mathura",
           "Day 2: After breakfast proceed to Vrindavan and Mathura local",
@@ -92,7 +92,7 @@ export class MemStorage implements IStorage {
         imageUrl: "../../media/kinner kailash.jpg",
         destinations: ["Shimla", "Sarahan Bhimakali temple", "Recong Peo", "Kinner Kailash"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-          exclusions: ["AC will be turned off in hill areas", "Personal Expenses"],
+          exclusions: ["Personal Expenses"],
         itinerary: [
           "Day 1: Pickup from Chandigarh and proceed to Narkanda",
           "Day 2: After breakfast proceed to Recong Peo",
@@ -116,7 +116,7 @@ export class MemStorage implements IStorage {
         imageUrl: "../../media/manimahesh.jpg",
         destinations: ["Chamba", "Bharmor", "Manimahesh Lake"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-          exclusions: ["AC will be turned off in hill areas", "Personal Expenses"],
+          exclusions: ["Personal Expenses"],
         itinerary: [
           "Day 1: Pickup from Chandigarh and proceed to Chamba",
           "Day 2: After breakfast proceed to Bharmor. On the way visit Chamera Dam",
@@ -139,7 +139,7 @@ export class MemStorage implements IStorage {
         imageUrl: "../../media/vaishnodevi.jpg",
         destinations: ["Mansa Devi", "Naina Devi", "Chintpurni", "Jwalamukhi", "Baglamukhi", "Kangra Devi", "Chamunda Devi", "Shivkhorhi", "Vaishnodevi"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-          exclusions: ["AC will be turned off in hill areas", "Personal Expenses"],
+          exclusions: ["Personal Expenses"],
         itinerary: [
           "Day 1: Pickup from Chandigarh Airport/Railway station and proceed to Mansa Devi Temple in Panchkula. After that move to Sidh peeth Naina Devi. Stay at Chintpurni",
           "Day 2: Early morning take Darshan of Maa Chinnmastika at Chintpurni and move to Jwalaji for Maa Jwalamukhi Temple. After that Move to Bankhandi for Maa Baglamukhi Darshan. After that move to Kangra. Stay at kangra",
@@ -163,7 +163,7 @@ export class MemStorage implements IStorage {
         imageUrl: "../../media/gulmarg.jpg",
         destinations: ["Jammu", "Srinagar", "Sonmarg", "Gulmarg", "Dudhpatri", "Pehalgam"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-          exclusions: ["AC will be turned off in hill areas", "Personal Expenses"],
+          exclusions: ["Personal Expenses"],
         itinerary: [
           "Day 1: Chandigarh to Jammu",
           "Day 2: Jammu to Srinagar",
@@ -189,7 +189,7 @@ export class MemStorage implements IStorage {
         imageUrl: "../../media/kinnour spiti.jpg",
         destinations: ["Narkanda", "Sangla", "Chitkul", "Tabo", "Kaza", "Langza", "Komic", "Hikkim", "Chandertal", "Manali"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-          exclusions: ["AC will be turned off in hill areas", "Personal Expenses"],
+          exclusions: ["Personal Expenses"],
         itinerary: [
           "Day 1: Pickup from Chandigarh Railway station/Airport and proceed to Narkanda on the way visit Timber trail, Sankatmochan temple and Shimla after 188 km journey check in hotel",
           "Day 2: After breakfast proceed to Sangla. On the way visit Sarahan for Darshan Bhimakali Temple and after 190 km check in hotel",
@@ -216,7 +216,7 @@ export class MemStorage implements IStorage {
         imageUrl: "../../media/spiti.webp",
         destinations: ["Narkanda", "Sangla", "Chitkul", "Tabo", "Kaza", "Recongpeo"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-          exclusions: ["AC will be turned off in hill areas", "Personal Expenses"],
+          exclusions: ["Personal Expenses"],
         itinerary: [
           "Day 1: Pickup from Chandigarh and proceed to Narkanda. On the way visit Shimla, Kufri. After 170 km journey check in hotel",
           "Day 2: After breakfast proceed to Sangla. On the way visit Bhimakali Temple Sarahan",
@@ -242,7 +242,7 @@ export class MemStorage implements IStorage {
         imageUrl: "../../media/amritsr.jpg",
         destinations: ["Shimla", "Kufri", "Manali", "Solang Valley", "Dharamshala", "Dalhousie", "Khajjiar", "Amritsar"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-          exclusions: ["AC will be turned off in hill areas", "Personal Expenses"],
+          exclusions: ["Personal Expenses"],
         itinerary: [
           "Day 1: Pickup early morning from Chandigarh Airport/Railway station and proceed to Shimla. On the way visit Timber Trail. After 120 km journey check in hotel",
           "Day 2: After breakfast proceed to Sight seeing Kufri, Adventure Resorts, Green Valley View, Jaakhoo Temple, Mall Road",
@@ -269,7 +269,7 @@ export class MemStorage implements IStorage {
         imageUrl: "../../media/dalhs.jpg",
         destinations: ["Shimla", "Kufri", "Kullu", "Manali", "Solang Valley", "Dharamshala", "Dalhousie", "Khajjiar"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-          exclusions: ["Rohtang, Sissu, Khoksar, Atal Tunnel, Hamta Pass, Manikaran not included", "AC will be turned off in hill areas", "Personal Expenses"],
+          exclusions: ["Rohtang, Sissu, Khoksar, Atal Tunnel, Hamta Pass, Manikaran not included", "Personal Expenses"],
         itinerary: [
           "Day 1: Pick up from Chandigarh Airport/Railway station and proceed to Shimla. On the way visit Timber trail. After 110 km journey check in hotel",
           "Day 2: After breakfast proceed to sight seeing Kufri, Adventure Resort,Green Valley View, Jaakhoo Temple, Mall road, Lakkar bazaar, Kalibari temple",
@@ -295,7 +295,7 @@ export class MemStorage implements IStorage {
         imageUrl: "../../media/shimla manali.jpg",
         destinations: ["Shimla", "Kufri", "Kullu", "Manali", "Solang Valley"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-          exclusions: ["Rohtang, Sissu, Khoksar, Atal Tunnel, Hamta Pass, Manikaran not included", "AC will be turned off in hill areas", "Personal Expenses"],
+          exclusions: ["Rohtang, Sissu, Khoksar, Atal Tunnel, Hamta Pass, Manikaran not included", "Personal Expenses"],
         itinerary: [
           "Day 1: Pickup from Chandigarh railway station and proceed to Manali and after 320 km journey check in hotel",
           "Day 2: After breakfast proceed to Snow point, Solang Valley, Vashishtha Temple and back to hotel",
@@ -318,7 +318,7 @@ export class MemStorage implements IStorage {
         imageUrl: "../../media/manali.jpg",
         destinations: ["Great Himalayan Century", "Waterfall", "Kullu", "Manali", "Solang Valley"],
         inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-          exclusions: ["Rohtang, Sissu, Khoksar, Atal Tunnel, Hamta Pass, Manikaran not included", "AC will be turned off in hill areas", "Personal Expenses"],
+          exclusions: ["Rohtang, Sissu, Khoksar, Atal Tunnel, Hamta Pass, Manikaran not included", "Personal Expenses"],
         itinerary: [
           "Day 1: Pickup from Chandigarh and proceed to Manali on the way visit Sundernagar Lake Kullu Town, Shawl Factory outlets and after 275 km journey check in hotel",
           "Day 2: After breakfast proceed to Snow point, Solang Valley, Vashishtha Temple and back to hotel",
@@ -341,7 +341,7 @@ export class MemStorage implements IStorage {
           imageUrl: "../../media/sonmarg.jpg",
           destinations: ["Srinagar", "Gulmarg", "Sonmarg", "Dudhpatri", "Pehalgam"],
           inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-            exclusions: ["AC will be turned off in hill areas", "Personal Expenses"],
+            exclusions: ["Personal Expenses"],
           itinerary: [
             "Day 1: Pickup from Srinagar Airport and proceed to Hotel. After a while proceed to local sight seeings",
             "Day 2: After breakfast proceed to Gulmarg for Gondala Rope way",
@@ -364,7 +364,7 @@ export class MemStorage implements IStorage {
           imageUrl: "../../media/ut1.jpg",
           destinations: ["Dehradun", "Mussoorie", "Company Garden", "Kempty Fall"],
           inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-            exclusions: ["AC will be turned off in hill areas", "Personal Expenses"],
+            exclusions: ["Personal Expenses"],
           itinerary: [
             "Day 1: Chandigarh to Mussoorie. Arrival and Sightseeing",
             "Day 2: Mussoorie local sightseeing and Company Garden visit",
@@ -385,7 +385,7 @@ export class MemStorage implements IStorage {
           imageUrl: "../../media/ut2.jpg",
           destinations: ["Mussoorie", "Auli", "Rishikesh"],
           inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-            exclusions: ["AC will be turned off in hill areas", "Personal Expenses"],
+            exclusions: ["Personal Expenses"],
           itinerary: [
             "Day 1: Chandigarh to Mussoorie. Check in",
             "Day 2: Mussoorie local sightseeing",
@@ -408,7 +408,7 @@ export class MemStorage implements IStorage {
           imageUrl: "../../media/ut3.jpg",
           destinations: ["Auli", "Mussoorie"],
           inclusions: ["Transportation", "Accommodation", "Sightseeing", "Breakfast and Dinner"],
-            exclusions: ["AC will be turned off in hill areas", "Personal Expenses"],
+            exclusions: ["Personal Expenses"],
           itinerary: [
             "Day 1: Auli arrival and sightseeing enroute. Arrival and relaxing",
             "Day 2: Full day tour to the Auli Skiing Rope-way. Ropeway Ride",
